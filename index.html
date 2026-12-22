@@ -212,6 +212,7 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
     <h2>המדליות שלי</h2>
     <p class="small" id="rsub"></p>
     <div id="topics"></div>
+    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter. שמות השחקנים וההתקדמות נשארים במכשיר.</p>
   </div></section>
 </main>
 
@@ -532,6 +533,14 @@ addEventListener('resize',()=>{if(view=='play'&&$('#slots')){ground();perch(trk(
 const boot=x=>{applyA();$('#logo').innerHTML=birdSVG(-1);if(x?.view=='play'&&x.cur&&x.p==S.i){({cur,typed,act,tries,shown,done}=x);if(done&&!shown){play();return}view='play';$('#home').hidden=true;$('#play').hidden=false;strip();paint()}else home()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,cur,typed,act,tries,shown,done,p:S.i}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+<script>
+// ספירת כניסות אנונימית, רק באתר החי
+if(location.hostname=='aftmoy-code.github.io'){
+  window.goatcounter={path:'/hoopoe-math-game'};
+  const c=document.createElement('script');c.async=true;c.src='https://gc.zgo.at/count.js';
+  c.dataset.goatcounter='https://avtamo.goatcounter.com/count';document.body.append(c);
 }
 </script>
 </body>
