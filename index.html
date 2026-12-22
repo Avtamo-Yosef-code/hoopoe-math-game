@@ -82,14 +82,14 @@ legend{padding:0;font-size:calc(15px*var(--z));margin-bottom:3px}
 .bar i{display:block;height:100%;background:var(--hoopoe);border-radius:9px}
 .small{font-size:calc(15px*var(--z));color:#5f4b41}
 
-#chests{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px;margin:18px 0 38px}
+#chests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;margin:18px 0 38px}
 .gr{background:#fff1e6;border-radius:20px;padding:12px}.gr h3{font-size:calc(19px*var(--z));line-height:1.2;margin:0 4px 8px}
 .gr>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ch{position:relative;border-radius:16px;padding:8px 2px;background:#fff;font-weight:600;font-size:calc(15px*var(--z));line-height:1.25;box-shadow:0 4px 0 #e9b898}
 .ch:active{transform:translateY(3px);box-shadow:0 1px 0 #e9b898}
 .ch svg{display:block;width:62px;max-width:80%;margin:0 auto 4px;overflow:visible}.ch b{display:block;font-weight:600}
 .ch.won{background:var(--gold);box-shadow:0 4px 0 var(--gold2)}.ch:not(.won) svg{filter:grayscale(1);opacity:.5}
-.gr .crt{width:100%;margin-top:10px}
+.left{text-align:center;font-weight:600;font-size:calc(16px*var(--z));margin-top:12px}.gr .crt{width:100%;margin-top:10px}
 #cert{width:min(760px,calc(100% - 24px));max-height:calc(100% - 20px);overflow:auto;padding:18px}
 #cert canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 3px 14px #0003}
 #cert label{display:block;text-align:start;margin-top:12px;font-weight:600}#cert input{width:100%;margin-top:4px}
@@ -444,8 +444,9 @@ const menu=()=>{const e=$('#a11y'),a=S.a;e.innerHTML=`<h2 id="ach">נגישות<
 /* ---------- אוצרות ותעודות ---------- */
 const won=(g,d)=>(P().t[`${g}-${d}`]?.c||0)>=100,wonAll=g=>[0,1,2].every(d=>won(g,d));
 const box=o=>`<svg viewBox="-42 -46 84 80" aria-hidden="true">${chest(0,0,1,o)}</svg>`;
-const drawChests=()=>{let n=0;$('#chests').innerHTML=GR.map((G,g)=>`<div class="gr"><h3>כיתה ${G}׳</h3><div>${DF.map((D,d)=>{const w=won(g,d),c=P().t[`${g}-${d}`]?.c||0;n+=w;return`<button class="ch ${w?'won':''}" data-t="${g}-${d}">${box(w)}<span class="sr">כיתה ${G}׳, רמה</span><b>${D}</b>${w?'לתעודה':`${c} מתוך 100`}</button>`}).join('')}</div>${wonAll(g)?`<button class="go crt" data-cert="${g}">תעודת סיום כיתה ${G}׳</button>`:''}</div>`).join('');
- $('#csub').textContent=n==18?'מצאתם את כל 18 האוצרות!':`${n} מתוך 18 אוצרות. כל 100 מטבעות ברמה אחת פותחים אוצר ותעודה, ושלושת האוצרות של כיתה פותחים תעודת סיום.`};
+const drawChests=()=>{const s=P().g,L=[s,...GR.map((_,g)=>g).filter(g=>g!=s&&[0,1,2].some(d=>P().t[`${g}-${d}`]?.c))]; // הכיתה שנבחרה, ואחריה כיתות שכבר התחילו
+ $('#chests').innerHTML=L.map(g=>{const G=GR[g],n=[0,1,2].filter(d=>won(g,d)).length;return`<div class="gr"><h3>כיתה ${G}׳</h3><div>${DF.map((D,d)=>{const w=won(g,d),c=P().t[`${g}-${d}`]?.c||0;return`<button class="ch ${w?'won':''}" data-t="${g}-${d}">${box(w)}<span class="sr">כיתה ${G}׳, רמה</span><b>${D}</b>${w?'לתעודה':`${c} מתוך 100`}</button>`}).join('')}</div>${wonAll(g)?`<button class="go crt" data-cert="${g}">תעודת סיום כיתה ${G}׳</button>`:`<p class="left">${n==2?'עוד אוצר אחד':`עוד ${3-n} אוצרות`} לתעודת סיום כיתה ${G}׳</p>`}</div>`}).join('');
+ $('#csub').textContent='כל 100 מטבעות ברמה אחת פותחים אוצר ותעודה. מי שמשלים את שלוש הרמות של הכיתה מקבל תעודת סיום כיתה.'};
 let CT=null; // התעודה הפתוחה: [כיתה, רמה או null לכל הכיתה]
 const cname=()=>(P().cn??(/^שחקן \d+$/.test(P().n)?'':P().n)).trim();
 const cinfo=()=>{const[g,d]=CT,all=d==null,ds=all?[0,1,2]:[d],w=Math.max(...ds.map(x=>P().t[`${g}-${x}`].w??=Date.now()));
