@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>מסע הדוכיפת</title>
+<title>מסע הדוכיפת: לימוד חשבון ליסודי</title>
 <meta name="claude:search" content="משחק חשבון בעברית לכיתות א–ו. בוחרים כיתה ורמת קושי, פותרים תרגילים, אוספים מטבעות זהב ומתקדמים עם דוכיפת מצוירת על מפת מסע. כל 10 מטבעות מעלים שלב, ולכל תרגיל יש פתרון מוסבר צעד אחר צעד. Hebrew elementary school math practice game with levels, coins and an illustrated progress map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,[
 h1,h2,p,ol{margin:0}
 .wrap{width:min(1100px,100%);margin-inline:auto;padding-inline:16px}
 header{display:flex;align-items:center;gap:8px;padding-block:10px}
-h1{font-size:calc(clamp(23px,5vw,36px)*var(--z));font-weight:700;line-height:1.05;flex:1}
+h1{font-size:calc(clamp(23px,5vw,36px)*var(--z));font-weight:700;line-height:1.05}
+#ttl{flex:1}#ttl p{font-size:calc(16px*var(--z));line-height:1.25}
 .pill{background:#fff;box-shadow:0 3px 0 #22140f33;border-radius:99px;padding:6px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;max-width:40vw}
 .pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .coin,#slots i.on,.fly{background:radial-gradient(circle at 34% 28%,#fff6cf 0 14%,#0000 15%),radial-gradient(circle,#ffd95c 0 45%,#ffb800 47% 100%);border:3px solid var(--gold2)}
@@ -157,10 +158,10 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 .sw[aria-checked=true]::after{content:"פועל";background:#22140f;color:#fff}
 #sizes{margin-top:8px}#a11y details{margin-top:14px;font-size:calc(16px*var(--z))}summary{min-height:44px;padding-block:8px;cursor:pointer;font-weight:600}#a11y details p{margin-bottom:8px}
 #a11y .go{display:block;margin-inline:auto}
-@media(max-width:480px){.pill.mute{display:none}header{flex-wrap:wrap}h1{flex:1 0 auto;white-space:nowrap}.hud .pill{flex:none;font-size:min(calc(17px*var(--z)),20px);padding-inline:11px}.hud .icon{padding:0}}
+@media(max-width:480px){.pill.mute{display:none}header{flex-wrap:wrap}#ttl{flex:1 0 auto;white-space:nowrap}.hud .pill{flex:none;font-size:min(calc(17px*var(--z)),20px);padding-inline:11px}.hud .icon{padding:0}}
 .hc{--hoopoe:#000;--land:#000!important;--ok:#005c1e;--bad:#a00000}
 .hc .scn,.hc #ground{display:none}.hc #map,.hc #play{background:#000!important}
-.hc #home header h1,.hc legend{color:#fff}
+.hc #ttl,.hc legend{color:#fff}
 .hc .pill,.hc .seg button,.hc #status,.hc #track,.hc .tp,.hc #topic,.hc #say,.hc #pad button,.hc .sw,.hc .pl{background:#fff;color:#000;border:2px solid #000;box-shadow:none}
 .hc .seg button[aria-pressed=true],.hc .pl[aria-pressed=true]{background:#ffe600;color:#000;outline:4px solid #ffe600}
 .hc .go,.hc #pad .check{background:#ffe600;color:#000;border:2px solid #000;box-shadow:none}
@@ -178,7 +179,7 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 <main id="home">
   <div class="wrap">
     <header>
-      <div id="logo"></div><h1>מסע הדוכיפת</h1>
+      <div id="logo"></div><div id="ttl"><h1>מסע הדוכיפת</h1><p>לימוד חשבון ליסודי</p></div>
       <div class="pill"><i class="coin"></i><span class="sr">מטבעות:</span><span id="total"></span></div>
       <button class="pill" id="who" aria-label="החלפת שחקן"><span></span></button>
       <button class="pill icon mute" aria-label="צלילים"></button>
