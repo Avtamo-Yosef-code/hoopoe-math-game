@@ -730,7 +730,7 @@ const fbOpen=()=>{FB={star:0,kind:-1};const e=$('#fb');e.className='';e.innerHTM
 <fieldset><legend>כמה נהניתם מהמשחק?</legend><div class="stars">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} מתוך 5 כוכבים">${STAR}</button>`).join('')}</div></fieldset>
 <fieldset><legend>על מה תרצו לספר?</legend><div class="kinds">${KIND.map((k,i)=>`<button type="button" data-kind="${i}">${k}</button>`).join('')}</div></fieldset>
 <label for="fbt">מה כדאי לשפר?</label><textarea id="fbt" maxlength="500" aria-describedby="fbn"></textarea>
-<p class="small" id="fbn">לא כותבים שם, טלפון או פרטים אישיים. יישלח גם: ${where()}. הביקורת עוברת דרך שירות Web3Forms.</p><p id="fbe" role="alert"></p>
+<p class="small" id="fbn">לא כותבים שם, טלפון או פרטים אישיים.<br>כדי שנדע על מה מדובר, נצרף לביקורת: ${where()}.<br>הביקורת נשלחת דרך שירות Web3Forms.</p><p id="fbe" role="alert"></p>
 <button class="go" id="fbs">שליחה</button><button id="fbc">ביטול</button>`;fbPaint();e.showModal();e.scrollTop=0};
 const fbSend=async d=>{const t=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:window.AbortSignal?.timeout?.(20000),body:JSON.stringify({access_key:'72dc91be-db62-4ccf-b145-cee490e3aa48',subject:'ביקורת חדשה על מסע הדוכיפת',from_name:'מסע הדוכיפת','כוכבים':d.star?`${d.star} מתוך 5`:'לא דורג','סוג':d.kind||'לא נבחר','ביקורת':d.text||'בלי טקסט','איפה':d.where})});if(!t.ok||!(await t.json()).success)throw 0};
 if(self!==top)$('#fbx').hidden=true; // בתוך מסגרת השליחה חסומה
