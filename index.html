@@ -76,6 +76,13 @@ legend{padding:0;font-size:calc(15px*var(--z));margin-bottom:3px}
 #report{background:#fff;padding-block:30px 40px}
 #copy{margin-top:20px;padding-top:16px;border-top:2px solid #f3e5db;text-align:center;font-weight:600}
 #nextq{color:var(--ink)}#q .tip{font-size:calc(16px*var(--z));font-weight:500;color:#5f4b41;text-align:center;margin-top:8px}.hc #q .tip{color:#000}
+#fbx[hidden]{display:none!important}#fbx{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:#fff1e6;border-radius:20px;padding:16px 18px;margin-top:34px}#fbx b{display:block;font-size:calc(20px*var(--z));line-height:1.25}#fbx span{font-size:calc(16px*var(--z))}#fbx .pill{background:var(--ink);color:#fff;box-shadow:none}
+#fb{text-align:start;overflow:auto;max-height:calc(100dvh - 24px)}#fb h2{font-size:calc(27px*var(--z))}#fb fieldset{border:0;padding:0;margin:16px 0 0}#fb legend,#fb label{font-weight:600;font-size:calc(17px*var(--z));margin-bottom:8px;display:block;padding:0}
+#fb .stars{display:flex;gap:4px;direction:rtl}#fb .stars button{width:50px;height:50px;background:none;padding:4px}#fb .stars svg{width:100%;display:block;fill:#fff;stroke:#8f6f5d;stroke-width:1.6;stroke-linejoin:round}#fb .stars .on svg{fill:#ffc928;stroke:#a86f00}
+#fb .kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fb .kinds button{background:#fff1e6;border-radius:14px;font-weight:600;font-size:calc(16px*var(--z));min-height:48px;padding:6px 8px;line-height:1.2}#fb .kinds [aria-pressed=true]{background:var(--ink);color:#fff}
+#fb .go{display:block;width:100%}#fb label{margin-top:16px}#fbt{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border:2px solid #8f6f5d;border-radius:14px;padding:10px 12px;font:500 calc(17px*var(--z))/1.4 inherit;font-family:inherit;color:var(--ink);background:#fff}
+#fb .small{margin-top:8px}#fbe{color:#a3200d;font-weight:600;font-size:calc(16px*var(--z));margin-top:10px}#fbe:empty{display:none}#fbc{display:block;margin:8px auto 0;background:none;text-decoration:underline;font-weight:600;font-size:calc(16px*var(--z));min-height:44px;padding:4px 16px}#fb.ty{text-align:center}
+.hc #fbx,.hc #fb .kinds button{background:#fff;border:2px solid #000}.hc #fb .kinds [aria-pressed=true]{background:#ffe600;color:#000}.hc #fbt{border-color:#000}
 #report h2{font-size:calc(26px*var(--z));line-height:1.1;margin-bottom:4px}
 #topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px;margin-top:18px}
 .tp{background:#fff1e6;border-radius:20px;padding:12px 16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;align-items:center}.tp svg{width:52px;display:block}
@@ -247,7 +254,8 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
     <h2>המדליות שלי</h2>
     <p class="small" id="rsub"></p>
     <div id="topics"></div>
-    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter. שמות השחקנים וההתקדמות נשארים במכשיר.</p>
+    <div id="fbx"><div><b>יש לכם רעיון לשיפור?</b><span>מצאתם טעות, או שמשהו קשה מדי? ספרו לנו.</span></div><button class="pill" id="fbo" aria-haspopup="dialog">לכתיבת ביקורת</button></div>
+    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter. שמות השחקנים וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
     <p class="small" id="copy">© 2026 הבטאמו יוסף. כל הזכויות שמורות.</p>
   </div></section>
 </main>
@@ -266,6 +274,7 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 <dialog id="cert" aria-labelledby="cth"></dialog>
 <dialog id="players" aria-labelledby="plh"></dialog>
 <dialog id="a11y" aria-labelledby="ach"></dialog>
+<dialog id="fb" aria-labelledby="fbh"></dialog>
 
 <script>
 {
@@ -712,6 +721,22 @@ $('#cert').addEventListener('close',()=>{CT=null;if(document.activeElement==docu
 $('#players').addEventListener('submit',e=>{e.preventDefault();const n=$('#pname').value.trim();if(!n)return $('#pname').focus();S.p.push(fresh(n));S.i=S.p.length-1;save();$('#players').close();home()});
 let tab=false;addEventListener('pointerdown',()=>tab=false,true);addEventListener('keydown',e=>{if(e.key=='Tab')tab=true},true);
 document.addEventListener('focusin',e=>{const i=e.target.dataset?.i;if(i!=null&&!done&&!wrong&&cur){act=+i;slotsIn()}});
+/* ---------- ביקורת ---------- */
+const KIND=['משהו לא עובד','טעות בתרגיל','קל או קשה מדי','רעיון חדש'],STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.500 2.900 6.100 6.700.900-4.900 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.400 9.500l6.700-.900z"/></svg>';
+let FB;
+const where=()=>`${SUB[P().s]}, כיתה ${GR[P().g]}׳, רמה ${DF[P().d]}`;
+const fbPaint=()=>{document.querySelectorAll('#fb [data-star]').forEach(b=>{b.classList.toggle('on',+b.dataset.star<=FB.star);b.setAttribute('aria-pressed',+b.dataset.star==FB.star)});document.querySelectorAll('#fb [data-kind]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kind==FB.kind))};
+const fbOpen=()=>{FB={star:0,kind:-1};const e=$('#fb');e.className='';e.innerHTML=`<h2 id="fbh">עוזרים לנו להשתפר</h2>
+<fieldset><legend>כמה נהניתם מהמשחק?</legend><div class="stars">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} מתוך 5 כוכבים">${STAR}</button>`).join('')}</div></fieldset>
+<fieldset><legend>על מה תרצו לספר?</legend><div class="kinds">${KIND.map((k,i)=>`<button type="button" data-kind="${i}">${k}</button>`).join('')}</div></fieldset>
+<label for="fbt">מה כדאי לשפר?</label><textarea id="fbt" maxlength="500" aria-describedby="fbn"></textarea>
+<p class="small" id="fbn">לא כותבים שם, טלפון או פרטים אישיים. יישלח גם: ${where()}. הביקורת עוברת דרך שירות Web3Forms.</p><p id="fbe" role="alert"></p>
+<button class="go" id="fbs">שליחה</button><button id="fbc">ביטול</button>`;fbPaint();e.showModal();e.scrollTop=0};
+const fbSend=async d=>{const t=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:window.AbortSignal?.timeout?.(20000),body:JSON.stringify({access_key:'72dc91be-db62-4ccf-b145-cee490e3aa48',subject:'ביקורת חדשה על מסע הדוכיפת',from_name:'מסע הדוכיפת','כוכבים':d.star?`${d.star} מתוך 5`:'לא דורג','סוג':d.kind||'לא נבחר','ביקורת':d.text||'בלי טקסט','איפה':d.where})});if(!t.ok||!(await t.json()).success)throw 0};
+if(self!==top)$('#fbx').hidden=true; // בתוך מסגרת השליחה חסומה
+$('#fbo').addEventListener('click',fbOpen);
+$('#fb').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const D=b.dataset;if(D.star){FB.star=+D.star;$('#fbe').textContent='';fbPaint()}else if(D.kind){FB.kind=FB.kind==+D.kind?-1:+D.kind;fbPaint()}else if(b.id=='fbc'||b.id=='fbd')$('#fb').close();
+ else if(b.id=='fbs'){const text=$('#fbt').value.trim();if(!FB.star&&!text){$('#fbe').textContent='בוחרים כוכבים או כותבים כמה מילים, ואז שולחים.';return}b.disabled=true;b.textContent='שולחים...';try{await fbSend({star:FB.star||null,kind:KIND[FB.kind]||null,text,where:where()});const e=$('#fb');e.className='ty';e.innerHTML=`<div class="bird">${birdSVG(-1)}</div><h2 id="fbh">תודה רבה!</h2><p>הביקורת עוזרת לנו לשפר את המשחק.</p><button class="go" id="fbd">חזרה למשחק</button>`;e.querySelector('.go').focus()}catch{b.disabled=false;b.textContent='שליחה';$('#fbe').textContent='השליחה לא הצליחה. בודקים את החיבור לאינטרנט ומנסים שוב.'}}});
 $('#skip').addEventListener('click',e=>{e.preventDefault();$(view=='play'?(shown?'#step':'.slot'):'#start').focus()});
 RM.addEventListener?.('change',applyA);
 addEventListener('keydown',e=>{if(view!='play'||$('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
