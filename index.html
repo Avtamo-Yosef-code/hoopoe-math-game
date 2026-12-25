@@ -228,13 +228,13 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 </head>
 <body>
 <a class="skip" id="skip" href="#home">דילוג לתרגול</a>
-<div class="sr" id="live" role="status" aria-live="polite"></div>
+<div class="sr" id="live" role="status" aria-live="polite" data-clarity-mask="true"></div>
 <main id="home">
   <div class="wrap">
     <header>
       <div id="logo"></div><div id="ttl"><h1>מסע הדוכיפת</h1><p>לימוד חשבון ואנגלית ליסודי</p></div>
       <div class="pill"><i class="coin"></i><span class="sr">מטבעות:</span><span id="total"></span></div>
-      <button class="pill" id="who" aria-label="החלפת שחקן"><span></span></button>
+      <button class="pill" id="who" aria-label="החלפת שחקן" data-clarity-mask="true"><span></span></button>
       <button class="pill icon mute" aria-label="צלילים"></button>
       <button class="pill icon a11y" aria-label="תפריט נגישות" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.500"/><circle cx="12" cy="6.500" r="1.300" fill="currentColor"/><path d="M6.500 9.500 12 10.500l5.500-1M12 10.500V14m0 0-2.500 5M12 14l2.500 5"/></svg></button>
     </header>
@@ -255,7 +255,7 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
     <p class="small" id="rsub"></p>
     <div id="topics"></div>
     <div id="fbx"><div><b>יש לכם רעיון לשיפור?</b><span>מצאתם טעות, או שמשהו קשה מדי? ספרו לנו.</span></div><button class="pill" id="fbo" aria-haspopup="dialog">לכתיבת ביקורת</button></div>
-    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter. שמות השחקנים וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
+    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter, ובודק איך משתמשים במשחק בעזרת Microsoft Clarity, בלי שמות השחקנים. שמות השחקנים וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
     <p class="small" id="copy">© 2026 הבטאמו יוסף. כל הזכויות שמורות.</p>
   </div></section>
 </main>
@@ -271,10 +271,10 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 </main>
 
 <dialog id="up" aria-labelledby="uph"></dialog>
-<dialog id="cert" aria-labelledby="cth"></dialog>
-<dialog id="players" aria-labelledby="plh"></dialog>
+<dialog id="cert" aria-labelledby="cth" data-clarity-mask="true"></dialog>
+<dialog id="players" aria-labelledby="plh" data-clarity-mask="true"></dialog>
 <dialog id="a11y" aria-labelledby="ach"></dialog>
-<dialog id="fb" aria-labelledby="fbh"></dialog>
+<dialog id="fb" aria-labelledby="fbh" data-clarity-mask="true"></dialog>
 
 <script>
 {
@@ -757,6 +757,12 @@ if(location.hostname.endsWith('.github.io')){
   window.goatcounter={path:'/hoopoe-math-game'};
   const c=document.createElement('script');c.async=true;c.src='https://gc.zgo.at/count.js';
   c.dataset.goatcounter='https://avtamo.goatcounter.com/count';document.body.append(c);
+  // Microsoft Clarity: זמן שהייה ומפות לחיצה. שמות השחקנים מוסתרים בהקלטות
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window,document,"clarity","script","zyloxissmy");
 }
 </script>
 </body>
