@@ -225,6 +225,18 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 .hc .bar{border:2px solid #000}.hc .bar i{background:#000}.hc #slots i:not(.on){background:#fff;border-color:#000}
 .hc .dots i,.hc .fb i.on{background:#000}.hc .dots i.b{background:#fff;border:4px solid #000}.hc .dots i.x{background:none;border:3px dashed #000}
 .hc button:focus-visible,.hc summary:focus-visible{outline-color:#0a58ff!important}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0 0}
+.bk{display:flex;gap:14px;align-items:center;background:#fff1e6;border-radius:20px;padding:12px 14px}
+.bk img{width:78px;height:auto;aspect-ratio:331/468;border-radius:8px;box-shadow:0 3px 0 #22140f33;flex:none}
+.bk b{display:block;font-size:calc(19px*var(--z));line-height:1.25}.bk span{display:block;font-size:calc(15px*var(--z));color:#5f4b41}
+.bk .pill{background:var(--ink);color:#fff;box-shadow:none;margin-top:8px;min-height:44px;max-width:none}
+#book{width:min(920px,calc(100% - 12px));height:calc(100dvh - 24px);max-height:none;max-width:none;padding:10px;box-sizing:border-box;border-radius:22px}
+#book[open]{display:flex;flex-direction:column;gap:8px}
+#book .bkt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}#book h2{font-size:calc(20px*var(--z));margin:0;text-align:start;line-height:1.2}
+#book .go{margin:0;min-height:44px;font-size:calc(17px*var(--z));padding:6px 18px;flex:none}
+#book .vw{position:relative;flex:1;border-radius:14px;overflow:hidden;background:#f3e5db;display:grid;place-items:center;font-weight:600;color:#5f4b41}
+#book iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hc .bk{background:#fff;border:2px solid #000}.hc .bk span{color:#000}
 </style>
 </head>
 <body>
@@ -255,6 +267,9 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
     <h2>המדליות שלי</h2>
     <p class="small" id="rsub"></p>
     <div id="topics"></div>
+    <h2 id="bkh" style="margin-top:38px"></h2>
+    <p class="small" id="bksub">חוברות עבודה להדפסה שמבוססות על המשחק. כאן אפשר לדפדף בהן לצפייה בלבד.</p>
+    <div id="books" class="bks"></div>
     <div id="fbx"><div><b>יש לכם רעיון לשיפור?</b><span>מצאתם טעות, או שמשהו קשה מדי? ספרו לנו.</span></div><button class="pill" id="fbo" aria-haspopup="dialog">לכתיבת ביקורת</button></div>
     <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter, ובודק איך משתמשים במשחק בעזרת Microsoft Clarity, בלי שמות השחקנים. שמות השחקנים וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
     <p class="small" id="copy">© 2026 הבטאמו יוסף. כל הזכויות שמורות.</p>
@@ -276,6 +291,7 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 <dialog id="players" aria-labelledby="plh" data-clarity-mask="true"></dialog>
 <dialog id="a11y" aria-labelledby="ach"></dialog>
 <dialog id="fb" aria-labelledby="fbh" data-clarity-mask="true"></dialog>
+<dialog id="book" aria-labelledby="bkt"></dialog>
 
 <script>
 {
@@ -646,7 +662,16 @@ const home=()=>{view='home';hush();$('#home').hidden=false;$('#play').hidden=tru
  $('#ct').textContent=`האוצרות שלי ב${SUB[p.s]}`;$('#start').textContent=t.c%100||t.c&&t.fin!=t.c?'ממשיכים במסע':t.c?'יוצאים למסע נוסף':'יוצאים לדרך';
  $('#rsub').textContent=`${SUB[p.s]}, כיתה ${GR[p.g]}׳, רמה ${DF[p.d]}. תרגילים שנפתרו בניסיון הראשון מקרבים למדליה.`;
  $('#topics').innerHTML=names(p.g,p.d).map(n=>{const[a,b]=t.s[n]??[0,0];const T=[5,15,30],z=T.filter(x=>a>=x).length,nm=['ארד','כסף','זהב'];return`<div class="tp">${medal(z)}<div><div class="top"><span>${n}</span><span class="small">${b?`${a} מתוך ${b}`:''}</span></div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div><span class="small">${z==3?'מדליית זהב!':`עוד ${T[z]-a} למדליית ${nm[z]}`}</span></div></div>`}).join('');
- drawChests();mute();drawMap()};
+ drawChests();drawBooks();mute();drawMap()};
+/* ---------- חוברות עבודה לפי כיתה (צפייה בלבד מגוגל דרייב) ---------- */
+const BK=[['1tcFVvAEZ6G2K3Tc6CLWt5BDiK4Y95kmA','1Phs9omwI3ehZCvVjPOcN5kNTY2TfrrtV','1mwyHBOU3A2a2MH_5WeT-5eRpvZlf_OWn','1FTDCcEqgmM3HbfDAg1AXxoqB6gm3xUd9','15hW-DLF-7vQEunMIYn3uiAGBLydg_lw1','1KPwODL7tDnLQhTmD7sQQkzl6VSrXRc0B'],
+ ['1q5Qjdqi2ar0picw3_qZUj8at6zZAEuqU','1LXXwnUqpFYOowMxLu5yyedihhhWktCG2','1QuMoFLveno8MDWXvWpHV5e7VJ3i679gG','1rwwdMvfLkiz0g2Qae1T9bxQ9UyiXpid9','16kDgOivImVJN10myzy4HHa_i7ETArGJR','1dVla_a00URHQ1p2KaQo3003j0pHT7Mm2']],BKF=['math','en'];
+const bkName=(s,g)=>`חוברת ${SUB[s]} לכיתה ${GR[g]}׳`;
+const drawBooks=()=>{const p=P(),o=[p.s,1-p.s];$('#bkh').textContent=`החוברות של כיתה ${GR[p.g]}׳`;
+ $('#books').innerHTML=o.map(s=>`<div class="bk"><img src="books/${BKF[s]}${p.g+1}.jpg" alt="" width="78" height="110" loading="lazy"><div><b>${bkName(s,p.g)}</b><span>דפי עבודה בשלוש רמות, תעודה ופתרונות</span><button class="pill" data-bk="${s}" aria-haspopup="dialog">לצפייה בחוברת</button></div></div>`).join('')};
+const book=s=>{const e=$('#book'),g=P().g,n=bkName(s,g);e.innerHTML=`<div class="bkt"><h2 id="bkt">${n}</h2><button class="go" id="bkc">סגירה</button></div><div class="vw">טוענים את החוברת…<iframe src="https://drive.google.com/file/d/${BK[s][g]}/preview" title="${n}, לצפייה בלבד" allow="autoplay"></iframe></div>`;e.showModal();$('#bkc').focus()};
+$('#book').addEventListener('click',e=>{if(e.target.id=='bkc')$('#book').close()});
+$('#book').addEventListener('close',()=>{$('#book').innerHTML=''});
 const medal=z=>{const[c,e]=[['#fff','#d9c0ae'],['#d98b52','#97531f'],['#dfe5ec','#8b97a5'],['#ffc928','#c98500']][z];return`<svg viewBox="0 0 52 60" aria-hidden="true"><path d="M12 2h12l6 22H20zM40 2H28l-6 22h10z" fill="${z?'#d2452f':'#ecd9cb'}"/><circle cx="26" cy="38" r="18" fill="${c}" stroke="${e}" stroke-width="4"/><path d="m26 27 3.300 7 7.700 1-5.600 5.300 1.400 7.700-6.800-3.700-6.800 3.700 1.400-7.700L15 35l7.700-1z" fill="${z?'#fff':e}"/></svg>`};
 const names=(a,b)=>[...new Set(LS(a,b).map(f=>f().t))];
 const mute=()=>document.querySelectorAll('.mute').forEach(b=>{b.setAttribute('aria-pressed',!S.mute);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${S.mute?'<path d="m17 9 5 6m0-6-5 6"/>':'<path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/>'}</svg>`});
@@ -705,6 +730,7 @@ const players=()=>{const e=$('#players');e.innerHTML=`<h2 id="plh">מי משחק
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.s){P().s=+D.s;save();home();$(`[data-s="${D.s}"]`).focus({preventScroll:true});live($('#status').textContent)}else if(D.g){P().g=+D.g;save();home();$(`[data-g="${D.g}"]`).focus({preventScroll:true});live($('#status').textContent)}else if(D.d){P().d=+D.d;save();home();$(`[data-d="${D.d}"]`).focus({preventScroll:true});live($('#status').textContent)}
  else if(D.z||D.o){if(D.z)S.a.z=+D.z;else if(D.o=='snd'){S.mute=!S.mute;mute()}else S.a[D.o]=!S.a[D.o];if(D.o=='read'&&!S.a.read)hush();applyA();save();const y=$('#a11y').scrollTop;menu();$('#a11y').scrollTop=y;$(D.z?`[data-z="${D.z}"]`:`[data-o="${D.o}"]`).focus({preventScroll:true});if(view=='play'){ground();perch(trk().c%10)}}
+ else if(D.bk)book(+D.bk)
  else if(b.classList.contains('a11y'))menu()
  else if(D.cert){if(b.id=='tocert'){$('#up').close();home()}cert(+D.cert,D.lv==null?null:+D.lv)}
  else if(D.t){const[g,d]=D.t.split('-').map(Number);if(won(g,d))cert(g,d);else{P().g=g;P().d=d;save();home();scrollTo({top:0,behavior:calm?'auto':'smooth'});$('#start').focus({preventScroll:true});live($('#status').textContent)}}
