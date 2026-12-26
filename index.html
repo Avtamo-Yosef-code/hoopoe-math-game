@@ -610,20 +610,28 @@ let CT=null; // התעודה הפתוחה: [כיתה, רמה או null לכל ה
 const cname=()=>(P().cn||(/^שחקן \d+$/.test(P().n)?'':P().n)).trim();
 const cinfo=()=>{const[g,d]=CT,all=d==null,ds=all?[0,1,2]:[d],w=Math.max(...ds.map(x=>P().t[tk(g,x)].w??=Date.now()));
  return{all,world:all?2:d,title:all?'תעודת סיום':'תעודת הצטיינות',l1:all?`על השלמת כל שלוש הרמות ב${SUB[P().s]}, כיתה ${GR[g]}׳`:`על פתרון 100 תרגילי ${SUB[P().s]}`,l2:all?`300 תרגילי ${SUB[P().s]} ושלושה אוצרות`:`כיתה ${GR[g]}׳, רמה ${DF[d]}`,date:new Date(w).toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})}};
-const drawCert=async()=>{const me=CT,I=cinfo(),W=1600,H=1130,nm=cname(),k=I.world;
- const star=(x,y,r)=>`<path transform="translate(${x} ${y}) scale(${r})" d="m0-10 3 6.500 7 .9-5.200 4.800 1.400 7L0 5.800-6.200 9.200l1.400-7L-10-2.600l7-.9z" fill="#ffc928" stroke="#c98500" stroke-width="1"/>`;
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${scene(k,W,H,'cs')}${scatter(k,W,H*.6,H*.98,60,null,9)}${tree(k,110,H*.72,2)+tree(k,W-100,H*.7,2)}
- <rect x="150" y="66" width="1300" height="890" rx="46" fill="#0003"/><rect x="150" y="52" width="1300" height="890" rx="46" fill="#fffaf0"/><rect x="176" y="78" width="1248" height="838" rx="30" fill="none" stroke="${I.all?'#c98500':'#f08a4b'}" stroke-width="9"/><rect x="192" y="94" width="1216" height="806" rx="20" fill="none" stroke="#ffc928" stroke-width="4"/>
- ${star(800,150,I.all?5:4)}${star(690,166,3)}${star(910,166,3)}${I.all?star(600,186,2.300)+star(1000,186,2.300):''}
+// צבעי התעודה: המסגרת והמדליה לפי הרמה (ארד, כסף, זהב), הנייר והסמל לפי המקצוע
+const CLV=[{n:'רגיל',a:'#9a5a26',b:'#e3a56b',c:'#f6d2ae',t:'#3d220c'},{n:'בינוני',a:'#6f7d8b',b:'#c3ced8',c:'#eef2f6',t:'#26313b'},{n:'גבוה',a:'#c98500',b:'#ffc928',c:'#fff0b8',t:'#4a3000'}],
+ CSB=[{n:'חשבון',p:'#eef6ff',k:'#1f5fa8',i:'123',f:['7','+','3','=','×','5','÷','2']},{n:'אנגלית',p:'#fbf1ff',k:'#7b3aa8',i:'ABC',f:['A','b','C','d','E','f','G','h']}];
+const drawCert=async()=>{const me=CT,I=cinfo(),W=1600,H=1130,nm=cname(),k=I.world,L=CLV[I.all?2:I.world],B=CSB[P().s];
+ const star=(x,y,r,on=1)=>`<path transform="translate(${x} ${y}) scale(${r})" d="m0-10 3 6.500 7 .9-5.200 4.800 1.400 7L0 5.800-6.200 9.200l1.400-7L-10-2.600l7-.9z" fill="${on?'#ffc928':B.p}" stroke="${on?'#c98500':L.a}" stroke-width="${on?1:1.400}"/>`,n=I.all?3:I.world+1;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="cmd" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${L.c}"/><stop offset=".55" stop-color="${L.b}"/><stop offset="1" stop-color="${L.a}"/></radialGradient></defs>${scene(k,W,H,'cs')}${scatter(k,W,H*.6,H*.98,60,null,9)}${tree(k,110,H*.72,2)+tree(k,W-100,H*.7,2)}
+ <rect x="150" y="66" width="1300" height="890" rx="46" fill="#0003"/><rect x="150" y="52" width="1300" height="890" rx="46" fill="${B.p}"/><rect x="176" y="78" width="1248" height="838" rx="30" fill="none" stroke="${L.a}" stroke-width="11"/><rect x="194" y="96" width="1212" height="802" rx="20" fill="none" stroke="${L.b}" stroke-width="5"/>
+ ${star(910,170,3.400,n>0)}${star(800,150,5,n>1)}${star(690,170,3.400,n>2)}${I.all?star(595,192,2.400)+star(1005,192,2.400):''}
+ <path d="M262 98h34l14 82-24-12-24 16zM304 98h34l-4 86-24-16-20 12z" fill="${B.k}"/><path d="M279 98h8l10 70h-8zM313 98h8l-4 74h-8z" fill="#fff6"/><circle cx="300" cy="232" r="70" fill="${L.a}"/><circle cx="300" cy="232" r="62" fill="url(#cmd)"/><circle cx="300" cy="232" r="50" fill="none" stroke="${L.a}" stroke-width="3" stroke-dasharray="6 7" opacity=".7"/>
+ <rect x="1112" y="118" width="268" height="80" rx="40" fill="${B.k}"/><circle cx="1160" cy="158" r="31" fill="#fff"/>
  ${chest(1240,945,3.300,true)}<svg x="150" y="775" width="350" height="296">${birdSVG(1).replace('<svg ','<svg width="350" height="296" ')}</svg></svg>`;
  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
- try{await Promise.all([im.decode(),...[400,600,700].map(w=>document.fonts.load(`${w} 40px Fredoka`,'אבג'))])}catch{}
+ try{await Promise.all([im.decode(),...[400,600,700].map(w=>document.fonts.load(`${w} 40px Fredoka`,'אבגABC123'))])}catch{}
  const c=$('#cv');if(!c||CT!=me||nm!=cname())return;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);x.direction='rtl';x.textAlign='center';
- const T=(t,y,z,w,f='#22140f',max=1120)=>{do x.font=`${w} ${z}px Fredoka, Arial, sans-serif`;while(x.measureText(t).width>max&&(z-=4)>20);x.fillStyle=f;x.fillText(t,W/2,y)};
- T(I.title,312,112,700);T('מוענקת בגאווה',392,42,400,'#5f4b41');
- if(nm)T(nm,520,120,700,'#b3451a');x.fillStyle='#ffc928';x.fillRect(430,552,740,6);
- T(I.l1,634,52,600);T(I.l2,706,48,600);T(I.date,782,38,400,'#5f4b41',620);T('מסע הדוכיפת: לימוד חשבון ואנגלית ליסודי',850,34,600,'#5f4b41',620);
- c.setAttribute('aria-label',`${I.title}${nm?` ל${nm}`:''}. ${I.l1}. ${I.l2}. ${I.date}`)};
+ const T=(t,y,z,w,f='#22140f',max=1120,cx=W/2)=>{do x.font=`${w} ${z}px Fredoka, Arial, sans-serif`;while(x.measureText(t).width>max&&(z-=4)>14);x.fillStyle=f;x.fillText(t,cx,y)};
+ x.globalAlpha=.16;B.f.forEach((t,i)=>T(t,410+(i>>1)*120,64,700,B.k,99,i%2?1355:245));x.globalAlpha=1; // סמלי המקצוע בשולי הדף
+ T(I.all?'כל':'רמה',214,I.all?28:24,600,L.t,96,300);T(I.all?'הרמות':L.n,256,38,700,L.t,104,300);
+ T(B.n,172,40,700,'#fff',150,1282);T(B.i,169,B.i=='ABC'?21:23,700,B.k,48,1160);
+ T(I.title,330,112,700);T('מוענקת בגאווה',402,42,400,'#5f4b41');
+ if(nm)T(nm,522,120,700,'#b3451a');x.fillStyle=L.b;x.fillRect(430,552,740,7);
+ T(I.l1,634,52,600,'#22140f',1000);T(I.l2,706,48,600,B.k);T(I.date,782,38,400,'#5f4b41',620);T('מסע הדוכיפת: לימוד חשבון ואנגלית ליסודי',850,34,600,'#5f4b41',620);
+ c.setAttribute('aria-label',`${I.title} ב${B.n}${I.all?'':`, רמה ${L.n}`}${nm?` ל${nm}`:''}. ${I.l1}. ${I.l2}. ${I.date}`)};
 const cert=(g,d)=>{asked=false;CT=[g,d];const I=cinfo(),e=$('#cert'),fr=self!==top;save();
  e.innerHTML=`<h2 id="cth" class="sr">${I.title}</h2><canvas id="cv" width="1600" height="1130" role="img" aria-label="${I.title}"></canvas><label>השם בתעודה<input id="cn" maxlength="24" autocomplete="off" value="${esc(cname())}" placeholder="כותבים כאן את השם"></label><div class="row">${fr?'':'<button class="go" id="csave" autofocus>שמירה או שיתוף</button>'}<button class="dark" id="cclose" ${fr?'autofocus':''}>סגירה</button></div><p class="small" id="cmsg" role="status">${fr?'כדי לשמור את התעודה, אפשר לצלם את המסך.':'אם השמירה לא עובדת, אפשר לצלם את המסך.'}</p>`;
  if(!e.open)e.showModal();e.scrollTop=0;drawCert()};
