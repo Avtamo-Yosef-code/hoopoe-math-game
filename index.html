@@ -270,6 +270,23 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 /* מרווחים צפופים יותר במסך הבית */
 header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-block:0 12px}legend{margin-bottom:2px}
 @media(max-width:480px){header{gap:6px}#hb{width:56px}#bub{padding:7px 13px}.tools .pill{min-height:38px}}
+/* לוח להורים */
+#par{width:min(600px,100%);max-width:none;height:100dvh;max-height:none;margin:0 auto;border-radius:0;padding:14px 14px 28px;overflow:auto;text-align:start;background:#f08a4b;box-shadow:none}
+#par .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}#par h2{flex:1;margin:0;font-size:calc(25px*var(--z));overflow-wrap:anywhere}#prh:focus{outline:none!important;box-shadow:none!important}#par h3{margin:0;font-size:calc(20px*var(--z));line-height:1.25}
+#par .hd .pill{max-width:none;flex:none}#par .cd{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 4px 0 #22140f22}#par p{margin:0}#par .mu{color:#5f4b41;font-size:calc(16px*var(--z))}
+#par .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}#par .k3 div{background:#fff;border-radius:18px;padding:12px 5px;text-align:center;box-shadow:0 4px 0 #22140f22}#par .k3 b{display:block;font-size:calc(29px*var(--z));line-height:1.1}#par .k3 span{display:block;font-size:calc(15px*var(--z));line-height:1.2;color:#5f4b41;margin-top:3px}
+#par .seg{margin-bottom:12px;flex-wrap:wrap}#par .seg button{flex:1 0 auto;padding-inline:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#par .wk{display:flex;gap:6px;margin-top:14px}#par .wk div{flex:1;text-align:center;font-weight:600;font-size:calc(15px*var(--z))}#par .wk u{display:flex;flex-direction:column;justify-content:flex-end;height:128px;border-bottom:2px solid #d9c8bd;text-decoration:none}#par .wk i{display:block;width:24px;margin:2px auto 0;background:#d9692a;border-radius:4px 4px 0 0}#par .wk span{color:#5f4b41;font-weight:500}
+#par .to{display:block;width:100%;background:none;text-align:start;padding:12px 0;border-top:1px solid #eadcd2;border-radius:0}#par .to>span{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;line-height:1.25}#par h4{margin:14px 0 4px;font-size:calc(17px*var(--z))}
+#par .st{font-size:calc(15px*var(--z));border-radius:99px;padding:3px 11px;white-space:nowrap;flex:none}#par .g{background:#dff1e4;color:#14602f}#par .y{background:#fff0c2;color:#6b4700}#par .w{background:#fde2d8;color:#8f2f12}#par .n{background:#eee6e0;color:#4d3c33}
+#par .tr{display:block;height:10px;border-radius:6px;background:#f6e3d6;margin:7px 0 5px;overflow:hidden}#par .tr i{display:block;height:100%;background:#d9692a;border-radius:6px}
+#par .go{display:block;width:100%;margin-top:12px}#par .lk{display:block;margin:6px auto 0;background:none;text-decoration:underline;font-weight:600;padding:4px 12px}
+#par .er{border-top:1px solid #eadcd2;padding:12px 0}#par .er>p:first-child{font-weight:600;font-size:calc(19px*var(--z));white-space:pre-line;overflow-wrap:anywhere}#par .er dl{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 0}#par .er dl div{display:flex;gap:6px}#par dt{color:#5f4b41}#par dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#par ol{background:#fff6dd;border-radius:16px;padding:12px 34px 12px 14px;margin:10px 0 0}#par li{padding-block:2px;white-space:pre-line}
+#par .lg{text-align:center}#par .lg .bird{width:112px;margin:0 auto 4px}#par .pn{display:flex;justify-content:center;gap:12px;margin:16px 0 6px;direction:ltr}#par .pn i{width:52px;height:58px;border:3px solid #8f6f5d;border-radius:16px;display:grid;place-items:center}#par .pn i.on::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink)}
+#par .pd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;direction:ltr;margin-top:10px}#par .pd button{background:#ffe6d5;border-radius:16px;font-weight:600;font-size:calc(23px*var(--z));min-height:54px;box-shadow:0 4px 0 #e9b898}#par .al{color:#a3200d;font-weight:600;min-height:1.5em}#par .ft{text-align:center;font-size:calc(16px*var(--z))}#par input{width:100%;margin-top:8px;text-align:center}
+.hc #par{background:#000}.hc #par h2,.hc #par .ft{color:#fff}.hc #par .cd,.hc #par .k3 div,.hc #par .pd button,.hc #par .st,.hc #par ol{background:#fff;color:#000;border:2px solid #000;box-shadow:none}.hc #par .mu,.hc #par .k3 span,.hc #par dt,.hc #par .wk span{color:#000}.hc #par .wk i,.hc #par .tr i{background:#000}.hc #par .tr{background:#fff;border:2px solid #000}.hc #par .ft .lk{color:#fff}
+#prb{font-size:calc(15px*var(--z));min-height:40px;padding-inline:12px}@media(max-width:480px){.tools{gap:6px}#how2,#prb{padding-inline:9px}#how2 svg{display:none}}
 </style>
 </head>
 <body>
@@ -284,6 +301,7 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
       <div class="tools">
       <div class="pill" id="streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 2.5c.6 3.3 3.2 4.9 4.8 7.400 1.900 3 1.300 7.200-1.600 9.300-3 2.200-7.600 1.600-9.500-1.600C3.900 14.700 5.300 11 7.600 9c.2 1.700.9 3 2.200 3.800C9.400 9.300 10.300 5.300 12 2.500z" fill="#f06b28"/><path class="fi" d="M12.200 12.300c1.700 1.600 3 3.200 2.600 5.100-.4 1.800-2.100 2.800-3.700 2.500-1.700-.3-2.700-1.800-2.300-3.500.3-1.300 1.200-1.800 1.600-3 .5.8 1 1.200 1.700 1.300-.2-.8-.1-1.600.1-2.400z" fill="#ffc928"/></svg><span id="skn" aria-hidden="true"></span><span class="sr" id="skl"></span></div>
       <button class="pill" id="how2" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.400-1.200 1-1.200 1.900v.4"/><circle cx="12" cy="17.300" r=".6" fill="currentColor"/></svg><span>איך משחקים?</span></button>
+      <button class="pill" id="prb" aria-haspopup="dialog">להורים</button>
       <button class="pill icon mute" aria-label="צלילים"></button>
       <button class="pill icon a11y" aria-label="תפריט נגישות" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.500"/><circle cx="12" cy="6.500" r="1.300" fill="currentColor"/><path d="M6.500 9.500 12 10.500l5.500-1M12 10.500V14m0 0-2.500 5M12 14l2.500 5"/></svg></button>
       </div>
@@ -312,7 +330,7 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
     <p class="small" id="bksub">חוברות עבודה להדפסה שמבוססות על המשחק. כאן אפשר לדפדף בהן לצפייה בלבד.</p>
     <div id="books" class="bks"></div>
     <div id="fbx"><div><b>יש לכם רעיון לשיפור?</b><span>מצאתם טעות, או שמשהו קשה מדי? ספרו לנו.</span></div><button class="pill" id="fbo" aria-haspopup="dialog">לכתיבת ביקורת</button></div>
-    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter, ובודק איך משתמשים במשחק בעזרת Microsoft Clarity, בלי שמות השחקנים. שמות השחקנים וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
+    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter, ובודק איך משתמשים במשחק בעזרת Microsoft Clarity, בלי שמות השחקנים. שמות השחקנים, התשובות וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
     <p class="small" id="copy">© 2026 הבטאמו יוסף. כל הזכויות שמורות.</p>
   </div></section>
 </main>
@@ -334,6 +352,7 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
 <dialog id="fb" aria-labelledby="fbh" data-clarity-mask="true"></dialog>
 <dialog id="book" aria-labelledby="bkt"></dialog>
 <dialog id="vid" aria-labelledby="vdt"></dialog>
+<dialog id="par" aria-labelledby="prh" data-clarity-mask="true"></dialog>
 
 <script>
 {
@@ -355,7 +374,7 @@ const bars=(...f)=>`<div class="fb">${f.map(([n,d])=>`<div>${Array.from({length:
 const col=(a,b,op,res,top)=>{const L=Math.max(...[a,b,res].map(x=>String(x).length));
   const row=(s,c,f='')=>`<tr class="${c}"><td>${f}</td>${s.map(x=>`<td>${x}</td>`).join('')}</tr>`,p=n=>[...String(n).padStart(L,' ')];
   return `<table class="col">${row(Array.from({length:L},(_,i)=>top[L-1-i]??''),'c')}${row(p(a),'')}${row(p(b),'',op)}${row(p(res),'r')}</table>`};
-const rect=(w,h,u)=>`<svg viewBox="0 0 280 150" role="img" aria-label="מלבן: אורך ${w} ${u}, רוחב ${h} ${u}" style="width:min(280px,100%);display:block;margin:8px auto" font-family="Fredoka,Arial" font-size="20" font-weight="600" text-anchor="middle"><rect x="50" y="12" width="180" height="100" rx="3" fill="#ffd9bf" stroke="#22140f" stroke-width="4"/><text x="140" y="138" direction="rtl">${w} ${u}</text><text transform="translate(34 62) rotate(-90)" direction="rtl">${h} ${u}</text></svg>`;
+const rect=(w,h,u)=>`<svg viewBox="0 0 280 150" role="img" aria-label="מלבן: אורך ${w} ${u.replace(/"/g,"&quot;")}, רוחב ${h} ${u.replace(/"/g,"&quot;")}" style="width:min(280px,100%);display:block;margin:8px auto" font-family="Fredoka,Arial" font-size="20" font-weight="600" text-anchor="middle"><rect x="50" y="12" width="180" height="100" rx="3" fill="#ffd9bf" stroke="#22140f" stroke-width="4"/><text x="140" y="138" direction="rtl">${w} ${u}</text><text transform="translate(34 62) rotate(-90)" direction="rtl">${h} ${u}</text></svg>`;
 
 /* ---------- מחוללי תרגילים: q שאלה, a תשובות, s צעדי פתרון, v המחשה ---------- */
 const addSteps=(a,b)=>{const c=a+b,hi=Math.max(a,b),lo=Math.min(a,b);
@@ -738,7 +757,7 @@ const drawMap=()=>{const box=$('#map'),W=box.clientWidth;if(!W)return;const nar=
  cancelAnimationFrame(raf);clearTimeout(land);
  if(calm||from==target)put(target);else{put(from);const t0=performance.now()+150,D=Math.min(1800,500+(target-from)*700),go=t=>{const u=Math.max(0,Math.min(1,(t-t0)/D)),e=u<.5?2*u*u:1-2*(1-u)**2;if(!$('#bird'))return;put(from+(target-from)*e);if(u<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go);land=setTimeout(()=>{cancelAnimationFrame(raf);if($('#bird'))put(target)},D+400)}
 };
-const home=()=>{view='home';hush();$('#home').hidden=false;$('#play').hidden=true;const p=P(),t=trk();document.documentElement.style.setProperty('--land',LAND[p.d]);
+const home=()=>{pin=null;view='home';hush();$('#home').hidden=false;$('#play').hidden=true;const p=P(),t=trk();document.documentElement.style.setProperty('--land',LAND[p.d]);
  $('#total').textContent=sum(p,p.s);document.documentElement.classList.toggle('eng',!!p.s);$('#subs').innerHTML=SUB.map((x,i)=>`<button data-s="${i}" aria-pressed="${i==p.s}">${x}</button>`).join('');$('#who span').textContent=p.n;$('#who').setAttribute('aria-label',`${p.n}, החלפת שחקן`);
  $('#grades').innerHTML=GR.map((x,i)=>`<button data-g="${i}" aria-pressed="${i==p.g}" aria-label="כיתה ${x}">${x}׳</button>`).join('');
  $('#diffs').innerHTML=DF.map((x,i)=>`<button data-d="${i}" aria-pressed="${i==p.d}">${x}</button>`).join('');
@@ -774,8 +793,9 @@ const slots=(n=trk().c%10,neu)=>{$('#slots').innerHTML=Array.from({length:10},(_
 const perch=n=>{const b=$('#strip .bird'),o=$('#strip').getBoundingClientRect(),e=(n<10?$('#slots').children[n]:$('#track svg')).getBoundingClientRect();if(b)b.style.transform=`translateX(${Math.max(44,Math.min(o.width-52,e.left+e.width/2-o.left))}px)`};
 // נושא השלב הנוכחי בערך בחצי מהתרגילים, והשאר חזרה והצצה לנושא הבא. לא יותר משניים ברצף מאותו נושא
 const mix=(n,s)=>{const c=Math.min(n-1,s*n/6|0),W=Array.from({length:n},(_,i)=>s>5?1:i==c?1.2:i==c+1||i==c-1?.6:i<c?.3:0);if(recent[0]===recent[1]&&n>1)W[recent[0]]=0;let x=Math.random()*W.reduce((a,b)=>a+b,0),i=0;while(i<n-1&&(x-=W[i])>=0)i++;while(!W[i])i--;return i};
-const next=same=>{const{g,d}=P(),L=LS(g,d),s=trk().c/10|0;let i,p,n=0;
- do{i=same??mix(L.length,s);p=L[i]()}while(last.includes(p.q)&&n++<20);
+let pin=null,pinN=0;
+const next=same=>{const{g,d}=P(),L=LS(g,d),s=trk().c/10|0;let i,p,n=0;if(pin!=null&&same==null&&pinN--<=0)pin=null;
+ do{i=same??pin??mix(L.length,s);p=L[i]()}while(last.includes(p.q)&&n++<20);
  last=[p.q,...last].slice(0,12);recent=[i,...recent].slice(0,2);cur={...p,i};typed=p.a.map(()=>'');used=[];act=tries=shown=0;done=wrong=false;paint()};
 const paint=()=>{const had=document.activeElement;$('#topic').textContent=cur.t;$('#q').innerHTML=cur.q.replace(/\{(\d)\}/g,(_,i)=>`<button class="slot" data-i="${i}" ${cur.cmp?'data-c="1"':''}></button>`);if(cur.a.length>1)$('#q').insertAdjacentHTML('beforeend',`<p class="tip">${cur.frac?'כותבים את המונה בתיבה העליונה, ואז עוברים למכנה בתיבה התחתונה.':'כותבים את התוצאה, ואז עוברים לתיבת השארית.'}</p>`);label($('#q'));
  $('#pad').className=cur.txt?(cur.opts?(cur.long?'opt one':'opt'):cur.sep?'til wrd':'til'):'';$('#pad').innerHTML=(cur.opts?cur.opts.map((x,i)=>`<button data-k="o${i}" ${cur.heb?'dir="rtl"':cur.emo?`class="emo" aria-label="תמונה: ${cur.lab[x]}"`:'lang="en"'}>${x}</button>`).join(''):cur.tiles?`<div>${cur.tiles.map((x,i)=>`<button data-k="t${i}" lang="en">${x}</button>`).join('')}</div><button class="bk" data-k="B">מחיקה ⌫</button>`:cur.cmp?['<','=','>'].map(k=>`<button class="sign" data-k="${k.replace('<','&lt;')}" aria-label="${{'<':'קטן מ','=':'שווה ל','>':'גדול מ'}[k]}">${k.replace('<','&lt;')}</button>`).join(''):[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')+`${cur.dec?'<button data-k="." aria-label="נקודה עשרונית">.</button>':'<button data-k="C" aria-label="ניקוי הכול">C</button>'}<button data-k="0">0</button><button data-k="B" aria-label="מחיקת ספרה">⌫</button>`)+'<button class="check" data-k="E">בדיקה</button>';
@@ -793,7 +813,18 @@ const key=k=>{if(done&&k=='E'&&$('#nextq'))return go();if(done||view!='play'||!c
  else if(k=='.'){if(cur.dec&&!t.includes('.'))typed[act]=(t||'0')+'.'}
  else if(/^\d$/.test(k)&&t.length<7)typed[act]=t=='0'?k:t+k;
  slotsIn()};
-const tally=ok=>{const s=trk().s[cur.t]??=[0,0];s[1]++;if(ok)s[0]++;const d=dayRec(),q=d.t[`${P().s}|${cur.t}`]??=[0,0];q[1]++;d.a++;if(ok){q[0]++;d.f++}};
+const tally=ok=>{const s=trk().s[cur.t]??=[0,0];s[1]++;if(ok)s[0]++;const d=dayRec(),q=d.t[`${P().s}|${cur.t}`]??=[0,0];q[1]++;d.a++;if(ok){q[0]++;d.f++}(P().tl??={})[`${P().s}|${cur.t}`]=[P().g,P().d,cur.i]};
+/* ---------- לוח להורים: m = טעויות אחרונות (5 לכל נושא), tl = איפה הנושא נמצא, S.pin = קוד הורה ---------- */
+const LRI='\u2066',FSI='\u2068',PDI='\u2069';
+// תרגיל או צעד פתרון כטקסט פשוט, עם סדר נכון לביטויים ולאנגלית
+const plainT=h=>{const e=document.createElement('div'),B=cur?.txt?'___':'?';e.innerHTML=h.replace(/\{\d\}/g,`<s>${B}</s>`);e.querySelectorAll('.pass,.tip,table').forEach(x=>x.remove());e.querySelectorAll('svg').forEach(x=>x.replaceWith(`\n${x.getAttribute('aria-label')||''}\n`));
+ e.querySelectorAll('.fr').forEach(x=>{const[a,b]=[...x.children].map(i=>i.textContent);x.replaceWith(a==B&&b==B?B:` ${a}/${b}`)});
+ e.querySelectorAll('.eq,.enq').forEach(x=>{x.querySelectorAll('span').forEach(y=>y.after(' '));let t=x.textContent.replace(/\s+/g,' ').trim().replace(/\s*[=≈] \?( שארית \?)?$/,'');x.replaceWith(t==B?'':`\n${x.matches('.eq')?LRI:FSI}${x.matches('.enq')?t.replace(/ ___$/,''):t}${PDI}\n`)});
+ e.querySelectorAll('.m,.en1').forEach(x=>x.replaceWith(LRI+x.textContent.replace(/\s+/g,' ').trim()+PDI));e.querySelectorAll('br,p,div').forEach(x=>x.after('\n'));
+ return e.textContent.replace(/[ \t]+/g,' ').replace(/ *\n[ \n]*/g,'\n').trim()};
+const ansT=A=>cur.frac?`${LRI}${A[0]}/${A[1]}${PDI}`:A.length>1?`${A[0]}, שארית ${A[1]}`:`${cur.txt?FSI:LRI}${A[0]}${PDI}`;
+const miss=()=>{try{const p=P(),k=`${p.s}|${cur.t}`,o=(p.m??=[]);o.unshift({k,q:plainT(cur.q),v:ansT(typed),a:ansT(cur.a),s:cur.s.map(plainT).slice(0,8),d:today()});let n=0;p.m=o.filter(x=>x.k!=k||n++<5).slice(0,80)}catch{}};
+const peek=()=>{const q=dayRec().t[`${P().s}|${cur.t}`]??=[0,0];q[2]=(q[2]||0)+1};
 const fly=n=>{const end=()=>{if(view=='play'&&$('#slots'))slots(n,1)},f=$('.slot').getBoundingClientRect(),q=$('#slots').children[n-1].getBoundingClientRect();if(calm)return end();
  const e=document.createElement('i');e.className='fly';e.style.cssText=`left:${f.left+f.width/2-22}px;top:${f.top}px`;document.body.append(e);const x=q.left+q.width/2-f.left-f.width/2,y=q.top+q.height/2-f.top-22;
  e.animate([{transform:'scale(.3)'},{transform:`translate(${x*.35}px,${Math.min(0,y*.5)-50}px) scale(1.5) rotateY(180deg)`,offset:.45},{transform:`translate(${x}px,${y}px) scale(.6) rotateY(360deg)`}],{duration:620,easing:'ease-in-out'}).onfinish=()=>{e.remove();end()}};
@@ -801,7 +832,7 @@ const confetti=box=>{if(calm)return;for(let i=0;i<46;i++){const e=document.creat
  e.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(a)*q}px,${Math.sin(a)*q-90}px) rotate(${q}deg)`,opacity:1,offset:.35},{transform:`translate(${Math.cos(a)*q*1.2}px,${Math.sin(a)*q+320}px) rotate(${q*4}deg)`,opacity:0}],{duration:1900+Math.random()*900,easing:'cubic-bezier(.2,.6,.5,1)'}).onfinish=()=>e.remove()}};
 const PRAISE=['נכון מאוד!','איזה יופי!','בול!','כל הכבוד!','מעולה!','עבודה נהדרת!'];
 const check=()=>{const v=typed.map(Number),A=cur.a,ok=cur.txt?typed[0]===A[0]:cur.cmp?typed[0]==A[0]:cur.frac?v[1]>0&&v[0]*A[1]==v[1]*A[0]:A.every((x,i)=>Math.abs(x-v[i])<1e-9);
- if(!ok){if(!tries++)tally(false);save();beep(220,180);slotsIn('bad');say(tries<2?`עוד לא. <b>רמז:</b> ${cur.hint?.(typed[0])||cur.s[0]}`:'קרוב! אפשר לנסות שוב, או לראות את הדרך צעד אחר צעד.');if(cur.hs&&!S.mute)speak(cur.hs,'en',S.a.read);$('#how').className='how hot';wrong=true;run=0;const c=cur,n=tries;setTimeout(()=>{if(cur==c&&tries==n&&!done)wipe()},1100);return}
+ if(!ok){if(!tries++){tally(false);miss()}save();beep(220,180);slotsIn('bad');say(tries<2?`עוד לא. <b>רמז:</b> ${cur.hint?.(typed[0])||cur.s[0]}`:'קרוב! אפשר לנסות שוב, או לראות את הדרך צעד אחר צעד.');if(cur.hs&&!S.mute)speak(cur.hs,'en',S.a.read);$('#how').className='how hot';wrong=true;run=0;const c=cur,n=tries;setTimeout(()=>{if(cur==c&&tries==n&&!done)wipe()},1100);return}
  if(!tries)tally(true);done=true;const t=trk();t.c++;const dr=dayRec();dr.n++;delete t.fin;if(t.c%100==0)t.fin=t.c;if(t.c==100)t.w=Date.now();save();$('#cnt').textContent=sum(P(),P().s);beep(660,880,1100);slotsIn('good');$('#how').hidden=true;
  say(cur.frac&&v[1]!=A[1]&&v[1]>A[1]?`${pick(PRAISE)} אפשר גם לצמצם ל־${m(fr(A[0],A[1]))}`:`${pick(PRAISE)} ${cur.ok||'עוד מטבע זהב'}${dr.n==5?`<br>5 תרגילים היום: ${streak()>1?`${streak()} ימים ברצף!`:'התחלתם רצף ימים!'}`:''}`,'good');if(cur.txt&&!S.mute&&!S.a.read)speak(cur.sayA,'en');
  run=tries?0:run+1;$('#run').textContent=run>2?`${run} ברצף!`:'';fly(t.c%10||10);const c=cur;
@@ -809,8 +840,8 @@ const check=()=>{const v=typed.map(Number),A=cur.a,ok=cur.txt?typed[0]===A[0]:cu
 const solve=()=>{const e=$('#sol'),n=cur.s.length,end=shown>=n;$('#side').hidden=true;e.hidden=false;$('#card').className='wide';
  e.innerHTML=`<h2>כך פותרים</h2><div id="vis" aria-hidden="true">${cur.v}</div><ol>${cur.s.slice(0,shown).map(x=>`<li>${x}</li>`).join('')}</ol><button class="go" id="step">${end?'עכשיו תרגיל דומה':'הצעד הבא'}</button>`;
  if(end){typed=cur.a.map(String);slotsIn('good')}label(e);live(words(e.querySelector('li:last-child')));if(S.a.read)sayNow();$('#step').focus({preventScroll:true})};
-const reveal=()=>{if(done)return;if(!tries++)tally(false);save();done=true;used=[];typed=typed.map(()=>'');slotsIn();say('');shown=1;solve();$('#sol').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
-const play=()=>{const t=trk();delete t.fin;save();if(t.c&&t.c%100==0)delete shownPos[`${S.i}-${tk(P().g,P().d)}`];view='play';run=0;recent=[];$('#run').textContent='';$('#home').hidden=true;$('#play').hidden=false;scrollTo(0,0);strip();next()};
+const reveal=()=>{if(done)return;if(!tries++)tally(false);peek();save();done=true;used=[];typed=typed.map(()=>'');slotsIn();say('');shown=1;solve();$('#sol').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
+const play=only=>{pin=only??null;pinN=10;const t=trk();delete t.fin;save();if(t.c&&t.c%100==0)delete shownPos[`${S.i}-${tk(P().g,P().d)}`];view='play';run=0;recent=[];$('#run').textContent='';$('#home').hidden=true;$('#play').hidden=false;scrollTo(0,0);strip();next()};
 const levelUp=()=>{const t=trk(),fin=t.c%100==0,all=t.c==100&&wonAll(P().g),s=(t.c%100/10|0)+1;beep(523,659,784,1047,1319);$('#up').innerHTML=`${fin?`<svg viewBox="-46 -44 92 78" style="width:190px">${chest(0,0,1,true)}</svg>`:`<div class="bird">${birdSVG(-1)}</div>`}<h2 id="uph">${all?`סיימתם את כיתה ${GR[P().g]}׳ ב${SUB[P().s]}!`:fin?'מצאתם את האוצר!':`עליתם לשלב ${s}!`}</h2><p>${all?'כל שלושת האוצרות אצלכם, ומחכה לכם תעודת סיום.':fin?`100 מטבעות ב${WORLD[P().d]}, ומחכה לכם תעודה. ${P().d<2?`אפשר לנסות עכשיו גם את הרמה ה${DFA[P().d+1]}.`:'זאת הרמה הגבוהה ביותר בכיתה.'}`:`אספתם 10 מטבעות, והדוכיפת ממשיכה במפה.`}</p>${fin?`<button class="go" id="tocert" data-cert="${P().g}" ${all?'':`data-lv="${P().d}"`}>לתעודה שלי</button><div class="row"><button class="dark" id="tomap">לראות במפה</button></div>`:'<button class="go" id="tomap">לראות במפה</button>'}${fin?'':'<div class="row"><button class="dark" id="more">ממשיכים לפתור</button></div>'}`;$('#up').showModal();confetti($('#up'))};
 const players=()=>{const e=$('#players');e.innerHTML=`<h2 id="plh">מי משחק?</h2>${S.p.map((p,i)=>`<div class="row"><button class="pl" data-p="${i}" aria-pressed="${i==S.i}"><span>${esc(p.n)}</span><span>${sum(p)} מטבעות</span></button>${S.p.length>1?`<button class="del" data-x="${i}" aria-label="מחיקת ${esc(p.n)}">מחיקה</button>`:''}</div>`).join('')}<form class="row"><input id="pname" maxlength="14" placeholder="שם של שחקן חדש" aria-label="שם של שחקן חדש" autocomplete="off"><button class="dark">הוספה</button></form><div class="row"><button class="how" id="ren">שינוי השם הנוכחי לשם שנכתב</button></div><p class="small">ההתקדמות נשמרת בדפדפן במכשיר הזה.</p><button class="go" id="pclose">סגירה</button>`;if(!e.open)e.showModal()};
 
@@ -837,6 +868,43 @@ $('#cert').addEventListener('close',()=>{CT=null;if(document.activeElement==docu
 $('#players').addEventListener('submit',e=>{e.preventDefault();const n=$('#pname').value.trim();if(!n)return $('#pname').focus();S.p.push(fresh(n));S.i=S.p.length-1;save();$('#players').close();home();greet()});
 let tab=false;addEventListener('pointerdown',()=>tab=false,true);addEventListener('keydown',e=>{if(e.key=='Tab')tab=true},true);
 document.addEventListener('focusin',e=>{const i=e.target.dataset?.i;if(i!=null&&!done&&!wrong&&cur){act=+i;slotsIn()}});
+/* ---------- מסכי הלוח להורים ---------- */
+let PX={};
+const pq=()=>$('#par');
+const parRange=(p,n)=>{const h=hist(p),o={n:0,a:0,f:0,days:0,t:{},w:[]};for(let i=n-1;i>=0;i--){const k=today(i),x=h[k];o.w.push([k,x?.n||0]);if(!x)continue;o.n+=x.n;o.a+=x.a;o.f+=x.f;if(x.a||x.n)o.days++;for(const[t,v]of Object.entries(x.t||{})){const q=o.t[t]??=[0,0,0];q[0]+=v[0];q[1]+=v[1];q[2]+=v[2]||0}}return o};
+const stat=([f,a])=>a<5?['n','עוד אוספים נתונים']:f/a>=.85?['g','✓ הולך מצוין']:f/a>=.65?['y','↗ מתקדם יפה']:['w','! כדאי לחזק'];
+const tName=k=>k.slice(2),weak=t=>Object.entries(t).filter(([,v])=>v[1]>=5&&v[0]/v[1]<.85).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0]?.[0];
+// איפה מתרגלים נושא: המקום האחרון שבו הופיע, ואם הוא השתנה מחפשים אותו מחדש
+const locate=(p,k)=>{const L=k[0]=='1'?TE:TR,t=tName(k),is=(g,d,i)=>{const f=L[g]?.[d]?.[i];if(f)for(let n=0;n<12;n++)if(f().t==t)return true;return false},c=p.tl?.[k];if(c&&is(...c))return c;
+ for(const[g,d]of[[p.g,p.d],...L.flatMap((x,g)=>x.map((_,d)=>[g,d]))])for(let i=0;i<L[g][d].length;i++)if(is(g,d,i))return[g,d,i];return null};
+const parHead=(t,b,a)=>`<div class="hd"><h2 id="prh" tabindex="-1">${t}</h2><button class="pill" data-par="${a}">${b}</button></div>`;
+const parShow=(h,f)=>{const e=pq();e.innerHTML=h;if(!e.open)e.showModal();e.scrollTop=0;(f&&e.querySelector(f)||$('#prh')).focus({preventScroll:true})};
+const parPin=(msg='',f)=>{const M=PX.mode,n=PX.v.length;parShow(`${parHead('אזור להורים','חזרה','x')}<div class="cd lg"><div class="bird">${birdSVG(1)}</div><h3>${{new:'בוחרים קוד הורה',again:'מקלידים שוב את אותו קוד',in:'מקלידים קוד הורה'}[M]}</h3><p class="mu">${M=='in'?'4 ספרות':'4 ספרות שקל לכם לזכור, ושהילדים לא ינחשו.'}</p><div class="pn" role="img" aria-label="הוקלדו ${n} מתוך 4 ספרות">${[0,1,2,3].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><p class="al" role="alert">${msg}</p><div class="pd">${[1,2,3,4,5,6,7,8,9,'C',0,'B'].map(k=>`<button data-par="k${k}" ${k=='C'?'aria-label="ניקוי הכול"':k=='B'?'aria-label="מחיקת ספרה"':''}>${k=='B'?'⌫':k}</button>`).join('')}</div>${M=='in'?'<button class="lk" data-par="forgot">שכחתי את הקוד</button>':''}</div><p class="ft">הנתונים נשמרים רק במכשיר הזה. הקוד מונע כניסה של ילדים, והוא לא הגנה מפני מי שמבין במחשבים.</p>`,f)};
+const parKey=k=>{if(!PX.mode)return;const f=`[data-par="k${k}"]`;if(k=='C')PX.v='';else if(k=='B')PX.v=PX.v.slice(0,-1);else if(PX.v.length<4)PX.v+=k;if(PX.v.length<4)return parPin('',f);
+ const v=PX.v;PX.v='';if(PX.mode=='new'){PX.first=v;PX.mode='again';return parPin('',f)}
+ if(PX.mode=='again'){if(v!=PX.first){PX.mode='new';return parPin('הקודים לא זהים. בוחרים שוב.',f)}S.pin=v;save();PX.mode='';return parMain()}
+ if((S.pl||0)>Date.now())return parPin('היו כמה ניסיונות שגויים. מנסים שוב בעוד חצי דקה.',f);
+ if(v===S.pin){delete S.pf;delete S.pl;save();PX.mode='';return parMain()}S.pf=(S.pf||0)+1;if(S.pf>=5){S.pf=0;S.pl=Date.now()+3e4}save();parPin('הקוד לא נכון. אפשר לנסות שוב.',f)};
+const parOpen=()=>{PX={mode:S.pin?'in':'new',v:'',i:S.i};parPin()};
+const parForgot=(msg='')=>{PX.mode='';const a=r(23,48),b=r(13,19),c=r(112,189);PX.x=a*b-c;parShow(`${parHead('איפוס הקוד','חזרה','x')}<form class="cd lg"><h3>תרגיל למבוגרים</h3><p class="mu">פותרים אותו ובוחרים קוד חדש. ההתקדמות של הילדים לא נמחקת.</p><p style="font-size:calc(26px*var(--z));font-weight:600;margin-top:12px">${m(`${a} × ${b} − ${c}`)}</p><input id="parx" inputmode="numeric" autocomplete="off" aria-label="התשובה לתרגיל"><p class="al" role="alert">${msg}</p><button class="go">המשך</button></form>`,'#parx')};
+const parMain=f=>{PX.k=null;const p=S.p[PX.i]??=P(),W=parRange(p,7),T=parRange(p,30).t,w=weak(T),mx=Math.max(1,...W.w.map(x=>x[1])),keys=Object.keys(T).filter(k=>T[k][1]).sort((a,b)=>T[b][1]-T[a][1]),dn=k=>['א','ב','ג','ד','ה','ו','ש'][new Date(k+'T12:00').getDay()]+'׳';
+ parShow(`${parHead(`הלוח של ${esc(p.n)}`,'סגירה','x')}${S.p.length>1?`<div class="seg" role="group" aria-label="בחירת ילד">${S.p.map((q,i)=>`<button data-par="p${i}" aria-pressed="${i==PX.i}">${esc(q.n)}</button>`).join('')}</div>`:''}
+<div class="k3"><div><b>${W.n}</b><span>תרגילים נפתרו ב־7 ימים</span></div><div><b>${W.days}</b><span>ימי תרגול ב־7 ימים</span></div><div><b>${W.a?Math.round(W.f/W.a*100)+'%':'–'}</b><span>הצלחה בניסיון ראשון</span></div></div>
+<div class="cd">${w?`<h3>כדאי לתרגל עכשיו: ${esc(tName(w))}</h3><p class="mu">ב־30 הימים האחרונים ${T[w][0]} מתוך ${T[w][1]} תרגילים נפתרו בניסיון הראשון.</p><button class="go" data-par="g${esc(w)}">מתרגלים את הנושא</button>`:keys.some(k=>T[k][1]>=5)?'<h3>הולך מצוין!</h3><p class="mu">אין כרגע נושא שדורש חיזוק. אפשר להמשיך לשחק, או לנסות רמה גבוהה יותר.</p>':'<h3>עוד אין מספיק נתונים</h3><p class="mu">אחרי כ־5 תרגילים באותו נושא תופיע כאן המלצה מה כדאי לתרגל.</p>'}</div>
+<div class="cd"><h3>תרגילים שנפתרו בכל יום</h3><div class="wk" role="img" aria-label="${W.w.map(([k,n],i)=>`${i==6?'היום':'יום '+dn(k)}: ${n}`).join(', ')}">${W.w.map(([k,n],i)=>`<div><u>${n}<i style="height:${Math.round(n/mx*96)}px"></i></u><span>${i==6?'היום':dn(k)}</span></div>`).join('')}</div></div>
+<div class="cd"><h3>לפי נושא</h3><p class="mu">${keys.length?'30 הימים האחרונים. לחיצה על נושא מציגה את הטעויות.':'הנושאים יופיעו כאן אחרי התרגיל הראשון.'}</p>${[0,1].map(s=>{const K=keys.filter(k=>k[0]==s);return K.length?`<h4>${SUB[s]}</h4>${K.map(k=>{const v=T[k],[c,l]=stat(v);return`<button class="to" data-par="t${esc(k)}"><span>${esc(tName(k))}<b class="st ${c}">${l}</b></span><i class="tr"><i style="width:${v[0]/v[1]*100}%"></i></i><span class="mu" style="font-weight:500">${v[0]} מתוך ${v[1]} בניסיון ראשון</span></button>`}).join('')}`:''}).join('')}</div>
+<div class="ft"><p>הנתונים נשמרים רק במכשיר הזה.</p><button class="lk" data-par="new">החלפת קוד הורה</button></div>`,f)};
+const parTopic=k=>{PX.k=k;const p=S.p[PX.i],v=parRange(p,30).t[k]||[0,0,0],M=(p.m||[]).filter(x=>x.k==k);
+ parShow(`${parHead(esc(tName(k)),'חזרה','b')}<div class="cd"><h3>${v[0]} מתוך ${v[1]} בניסיון ראשון</h3><i class="tr"><i style="width:${v[1]?v[0]/v[1]*100:0}%"></i></i><p class="mu">${v[2]?`"הראו לי את הדרך" נלחץ ${v[2]==1?'פעם אחת':v[2]+' פעמים'} ב־30 הימים האחרונים.`:'30 הימים האחרונים'}</p><button class="go" data-par="g${esc(k)}">מתרגלים את הנושא</button></div>
+<div class="cd"><h3>הטעויות האחרונות</h3>${M.length?M.map(x=>`<div class="er"><p>${esc(x.q)}</p><dl><div><dt>נכתב:</dt><dd>${esc(x.v)}</dd></div><div><dt>התשובה הנכונה:</dt><dd>${esc(x.a)}</dd></div></dl></div>`).join(''):`<p class="mu">${v[0]<v[1]?'הטעויות נשמרות החל מהעדכון של הלוח, ויופיעו כאן בהמשך.':'אין טעויות בנושא הזה.'}</p>`}</div>
+${M.length?`<div class="cd"><h3>איך מסבירים את הטעות האחרונה?</h3><p style="white-space:pre-line;font-weight:600;margin-top:6px">${esc(M[0].q)}</p><ol>${M[0].s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}`)};
+const parGo=k=>{const i=PX.i,L=locate(S.p[i],k);if(!L)return;S.i=i;const p=P();p.s=+k[0];p.g=L[0];p.d=L[1];save();pq().close();home();pin=null;play(L[2])};
+$('#prb').addEventListener('click',parOpen);
+pq().addEventListener('click',e=>{const a=e.target.closest('[data-par]')?.dataset.par;if(!a)return;const x=a.slice(1);if(a=='x')pq().close();else if(a=='b'){const k=PX.k;parMain();[...pq().querySelectorAll('.to')].find(b=>b.dataset.par=='t'+k)?.focus()}else if(a=='forgot')parForgot();else if(a=='new'){PX.mode='new';PX.v='';parPin()}
+ else if(a[0]=='k')parKey(x);else if(a[0]=='p'){PX.i=+x;parMain('[aria-pressed=true]')}else if(a[0]=='t')parTopic(x);else if(a[0]=='g')parGo(x)});
+pq().addEventListener('submit',e=>{e.preventDefault();if(+$('#parx').value.trim()===PX.x&&$('#parx').value.trim()){delete S.pin;delete S.pl;delete S.pf;save();PX.mode='new';PX.v='';parPin()}else parForgot('התשובה לא נכונה. הנה תרגיל אחר.')});
+pq().addEventListener('keydown',e=>{if(!PX.mode)return;if(/^\d$/.test(e.key))parKey(e.key);else if(e.key=='Backspace')parKey('B')});
+pq().addEventListener('close',()=>{PX={};pq().innerHTML='';if(view=='home')$('#prb').focus({preventScroll:true})});
 /* ---------- ביקורת ---------- */
 const KIND=['משהו לא עובד','טעות בתרגיל','קל או קשה מדי','רעיון חדש'],STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.500 2.900 6.100 6.700.900-4.900 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.400 9.500l6.700-.900z"/></svg>';
 let FB;
