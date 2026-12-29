@@ -292,10 +292,10 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
 .jmp{animation:jmp .5s ease-out!important}@keyframes jmp{35%{transform:translateY(-16px)}70%{transform:translateY(3px)}}
 .cn.hit .coin{animation:spin .5s ease-out}@keyframes spin{40%{transform:translateY(-7px) scale(1.3) rotateY(180deg)}}
 .still .jmp,.still .cn.hit .coin{animation:none!important}@media(prefers-reduced-motion:reduce){.jmp{animation:none!important}}
-#ibn{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;box-shadow:0 3px 0 #22140f33;padding:6px 14px 6px 4px;margin-bottom:8px}#ibn[hidden]{display:none}
-#ibn p{flex:1;font-size:calc(15px*var(--z));line-height:1.3}#ibn b{display:block;font-size:calc(16px*var(--z))}
-#ibg{flex:none;background:var(--ink);color:#fff;border-radius:99px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;font-size:calc(16px*var(--z))}#ibg[hidden]{display:none}
-#ibx{flex:none;width:44px;height:44px;background:none;font-size:26px;line-height:1;color:#5f4b41}.hc #ibn{border:2px solid #000;box-shadow:none}.hc #ibx{color:#000}
+#ibn{display:flex;align-items:center;justify-content:center;gap:2px;margin:-4px 0 0;font-size:calc(15px*var(--z));line-height:1.25}#ibn[hidden],#ibg[hidden]{display:none}
+#ibn p,#ibg{color:var(--ink);font-weight:500}#ibg{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+#ibx{flex:none;width:44px;height:44px;background:none;font-size:22px;line-height:1;color:var(--ink)}.hc #ibn p,.hc #ibg,.hc #ibx{color:#fff}.hc #home #ibn{color:#fff}
+#how3{background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0;margin-top:14px}#how3[hidden]{display:none}#how2.new{background:var(--gold)}.hc #how2.new{background:#ffe600}#htb[hidden],#streak.zero{display:none}
 </style>
 </head>
 <body>
@@ -315,7 +315,7 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
       <button class="pill icon a11y" aria-label="תפריט נגישות" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.500"/><circle cx="12" cy="6.500" r="1.300" fill="currentColor"/><path d="M6.500 9.500 12 10.500l5.500-1M12 10.500V14m0 0-2.500 5M12 14l2.500 5"/></svg></button>
       </div>
     </header>
-    <div id="ibn" role="note" hidden><p><b>כדאי לפתוח בדפדפן</b><span id="ibt"></span></p><a id="ibg" hidden>לפתיחה</a><button id="ibx" aria-label="סגירת ההודעה">×</button></div>
+    <div id="ibn" role="note" hidden><p id="ibt"></p><a id="ibg" hidden>לפתיחה בדפדפן, כדי לשמור את ההתקדמות</a><button id="ibx" aria-label="סגירת ההודעה">×</button></div>
     <div id="top2">
       <div id="guide"><button id="hb" aria-label="הדוכיפת"></button><p id="bub" data-clarity-mask="true"></p></div>
       <div id="htb"><button id="howto" aria-haspopup="dialog"><i class="pi" aria-hidden="true"></i><span><b>חדשים כאן? ככה משחקים</b><span>סרטון הדרכה קצר, דקה אחת</span></span></button><button id="htx" aria-label="סגירת ההודעה על סרטון ההדרכה">×</button></div>
@@ -340,6 +340,7 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
     <p class="small" id="bksub">חוברות עבודה להדפסה שמבוססות על המשחק. כאן אפשר לדפדף בהן לצפייה בלבד.</p>
     <div id="books" class="bks"></div>
     <div id="fbx"><div><b>יש לכם רעיון לשיפור?</b><span>מצאתם טעות, או שמשהו קשה מדי? ספרו לנו.</span></div><button class="pill" id="fbo" aria-haspopup="dialog">לכתיבת ביקורת</button></div>
+    <button id="how3" aria-haspopup="dialog" hidden>סרטון: איך משחקים?</button>
     <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter, ובודק איך משתמשים במשחק בעזרת Microsoft Clarity, בלי שמות השחקנים. שמות השחקנים, התשובות וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
     <p class="small" id="copy">© 2026 הבטאמו יוסף. כל הזכויות שמורות.</p>
   </div></section>
@@ -655,7 +656,7 @@ const hist=(p=P())=>{if(!p.h||typeof p.h!='object'){p.h={};p.hs={};for(const[k,x
 const prune=()=>S.p.forEach(p=>{const h=hist(p),old=today(60);for(const k of Object.keys(h))if(k<old){for(const[n,v]of Object.entries(h[k].t||{})){const q=p.hs[n]??=[0,0];q[0]+=v[0];q[1]+=v[1]}delete h[k]}});
 const dayRec=()=>hist()[today()]??={n:0,a:0,f:0,t:{}};
 const streak=()=>{const h=hist();let o=(h[today()]?.n||0)>=5?0:1,n=0;while((h[today(o)]?.n||0)>=5){n++;o++}return n};
-const skPaint=()=>{const n=streak(),td=hist()[today()]?.n||0,b=$('#streak');b.classList.toggle('off',td<5);$('#skn').textContent=n;$('#skl').textContent=`ימים ברצף: ${n}. ${td>=5?'היום כבר נשמר':`היום נפתרו ${td} מתוך 5`}`};
+const skPaint=()=>{const n=streak(),td=hist()[today()]?.n||0,b=$('#streak');b.classList.toggle('off',td<5);b.classList.toggle('zero',!n&&!td);$('#skn').textContent=n;$('#skl').textContent=`ימים ברצף: ${n}. ${td>=5?'היום כבר נשמר':`היום נפתרו ${td} מתוך 5`}`};
 /* ---------- הדוכיפת המדברת ---------- */
 const PROP=['<g transform="rotate(-28 108 86)"><rect x="96" y="82" width="26" height="8" rx="2" fill="#ffc928" stroke="#22140f" stroke-width="1.600"/><path d="M122 82l8 4-8 4z" fill="#f6d2ae" stroke="#22140f" stroke-width="1.600" stroke-linejoin="round"/><path d="M128 85.200l2 .8-2 .8z" fill="#22140f"/><rect x="91" y="82" width="6" height="8" rx="1.500" fill="#f48fb1" stroke="#22140f" stroke-width="1.600"/></g>',
  '<g transform="rotate(-10 110 86)"><path d="M92 78q9-3 18 1v18q-9-4-18-1z" fill="#57bcc4" stroke="#22140f" stroke-width="1.600" stroke-linejoin="round"/><path d="M110 79q9-4 18-1v18q-9-3-18 1z" fill="#7b3aa8" stroke="#22140f" stroke-width="1.600" stroke-linejoin="round"/><path d="M95 84q6-2 12 0M95 89q6-2 12 0M113 84q6-2 12 0M113 89q6-2 12 0" stroke="#fff" stroke-width="1.400" stroke-linecap="round" fill="none"/></g>'];
@@ -678,7 +679,7 @@ const greet=()=>{const p=P(),t=today(),gap=p.lv?Math.round((new Date(t)-new Date
 // השלב האחרון בכל מסלול נשמר ב־p.lc, כדי לזהות עליית שלב כשחוזרים למסך הבית
 const upCheck=()=>{const p=P(),c=trk().c,L=c/10|0,k=tk(p.g,p.d),lc=p.lc??={};if(lc[k]==null||L<lc[k]){lc[k]=L;return 0}if(L==lc[k])return 0;lc[k]=L;return c%100?Math.min(9,c%100/10|0)+1:0};
 /* ---------- סרטון ההדרכה: באנר עד שסוגרים או צופים, ואז כפתור קטן למעלה ---------- */
-const htPaint=()=>{$('#htb').hidden=!!S.ht;$('#how2').hidden=!S.ht};
+const htPaint=()=>{$('#htb').hidden=true;const k=sum(P())>=10;$('#how2').hidden=k;$('#how3').hidden=!k;$('#how2').classList.toggle('new',!S.ht)};
 let vidFrom=null;
 const vidOpen=from=>{vidFrom=from;const e=$('#vid');e.innerHTML=`<div class="bkt"><h2 id="vdt">איך משחקים במסע הדוכיפת</h2><button class="go" id="vdc">סגירה</button></div><video src="media/tutorial.mp4" poster="media/tutorial.jpg" controls playsinline autoplay preload="auto">הדפדפן לא מצליח להציג את הסרטון.</video>`;e.showModal();$('#vdc').focus()};
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
@@ -785,7 +786,7 @@ const drawBooks=()=>{const p=P(),o=[p.s,1-p.s];$('#bkh').textContent=`החובר
 const book=s=>{const e=$('#book'),g=P().g,n=bkName(s,g);e.innerHTML=`<div class="bkt"><h2 id="bkt">${n}</h2><button class="go" id="bkc">סגירה</button></div><div class="vw">טוענים את החוברת…<iframe src="https://drive.google.com/file/d/${BK[s][g]}/preview" title="${n}, לצפייה בלבד" allow="autoplay"></iframe></div>`;e.showModal();$('#bkc').focus()};
 $('#book').addEventListener('click',e=>{if(e.target.id=='bkc')$('#book').close()});
 $('#book').addEventListener('close',()=>{$('#book').innerHTML=''});
-$('#howto').addEventListener('click',()=>vidOpen('#how2'));$('#how2').addEventListener('click',()=>vidOpen('#how2'));
+$('#howto').addEventListener('click',()=>vidOpen('#how2'));$('#how2').addEventListener('click',()=>vidOpen('#how2'));$('#how3').addEventListener('click',()=>vidOpen('#how3'));
 $('#htx').addEventListener('click',()=>{S.ht=1;save();htPaint();$('#how2').focus({preventScroll:true})});
 $('#vid').addEventListener('click',e=>{if(e.target.id=='vdc')$('#vid').close()});
 $('#vid').addEventListener('close',()=>{$('#vid').innerHTML='';if(!S.ht){S.ht=1;save();htPaint()}$(vidFrom||'#how2').focus({preventScroll:true})});
@@ -943,7 +944,7 @@ const again=(el,c)=>{if(!el||calm)return;el.classList.remove(c);void el.offsetWi
 document.addEventListener('click',e=>{const b=e.target.closest('#bdb,.cn');if(!b)return;if(b.id=='bdb'){beep(880,1175,1480);again(b.querySelector('svg'),'jmp')}else{beep(988,1319);again(b,'hit')}});
 // בדפדפן הפנימי של פייסבוק ואינסטגרם ההתקדמות לא עוברת לדפדפן הרגיל. ההודעה רק למי שעוד לא צבר מטבעות
 const inApp=/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent),andr=/Android/i.test(navigator.userAgent);
-if(inApp&&!S.ib&&!S.p.some(p=>sum(p))){$('#ibt').textContent=andr?'כך ההתקדמות תישמר לפעם הבאה.':'כך ההתקדמות תישמר. לוחצים על ⋯ ובוחרים פתיחה בדפדפן.';if(andr){$('#ibg').href=`intent://${location.host}${location.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;end`;$('#ibg').hidden=false}$('#ibn').hidden=false}
+if(inApp&&!S.ib&&!S.p.some(p=>sum(p))){if(!andr)$('#ibt').textContent='לשמירת ההתקדמות: ⋯ ופתיחה בדפדפן';else{$('#ibt').hidden=true;$('#ibg').href=`intent://${location.host}${location.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;end`;$('#ibg').hidden=false}$('#ibn').hidden=false}
 $('#ibx').addEventListener('click',()=>{S.ib=1;save();$('#ibn').hidden=true;$('#start').focus({preventScroll:true})});
 let lw=0;const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{const w=$('#map').clientWidth;if(w&&w!=lw){lw=w;drawMap()}}));ro.observe($('#map'));
 addEventListener('resize',()=>{if(view=='play'&&$('#slots')){ground();perch(trk().c%10)}});
