@@ -144,6 +144,8 @@ legend{padding:0;font-size:calc(15px*var(--z));margin-bottom:3px}
 #pad button{background:#ffe6d5;box-shadow:0 4px 0 #e9b898;border-radius:15px;font-size:calc(25px*var(--z));font-weight:600;min-height:54px}
 #pad button:active{background:#ffc7a3;transform:translateY(3px);box-shadow:0 1px 0 #e9b898}
 #pad .check{grid-column:1/-1;background:var(--gold);font-size:calc(21px*var(--z));font-weight:700;box-shadow:0 5px 0 var(--gold2)}
+@media(max-width:700px){#play{overflow:clip}#pad .check{position:sticky;bottom:12px;z-index:2;box-shadow:0 5px 0 var(--gold2),0 0 0 6px #fff}#pad .check:disabled{opacity:1;background:#f4e6bd;color:#7d6a45;box-shadow:0 0 0 6px #fff}.hc #pad .check:disabled{background:#ddd;color:#444}}
+@media(max-width:700px) and (max-height:800px){#strip{height:150px}#strip .bird{width:62px;margin-left:-28px;bottom:40px}#card{margin-top:12px;padding-top:12px}#pad{gap:8px}#pad button{min-height:44px}#pad .sign{min-height:64px}#q .tip{font-size:calc(14px*var(--z));margin-top:4px}#pad:has([data-k='5']){grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr)}#pad:has([data-k='5']) .check{grid-column:4;grid-row:1/5;position:static;box-shadow:0 5px 0 var(--gold2)}#pad:has([data-k='5']) .check:disabled{box-shadow:none}}
 #pad button:disabled{opacity:.45;cursor:default}
 #pad .sign{font-size:calc(40px*var(--z));min-height:90px}
 .how{background:none;text-decoration:underline;text-underline-offset:4px;width:100%;margin-top:12px;border-radius:14px;font-weight:600}
@@ -171,6 +173,8 @@ dialog::backdrop{background:#22140fb8}
 dialog h2{font-size:calc(32px*var(--z));line-height:1.1;margin-bottom:8px}
 dialog .bird{width:150px;margin:0 auto 12px}
 dialog .go{margin-top:18px}#players{overflow:auto}
+.ask{background:#fff0ec;border:3px solid var(--bad);border-radius:16px;padding:10px 12px;margin-top:10px;text-align:start}.ask p{font-weight:500;line-height:1.4}.ask .row{justify-content:space-between;margin-top:8px}.ask .row button{flex:0 1 auto;min-height:48px}
+.del2{background:var(--bad);color:#fff;border-radius:14px;padding:6px 16px;font-weight:600}.hc .ask{background:#fff;border-color:#000}.hc .del2{background:#a00000;color:#fff}
 .cf{position:absolute;left:50%;top:26%;width:12px;height:18px;border-radius:3px;pointer-events:none}
 #medal{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
 .row{display:flex;gap:8px;margin-top:10px}
@@ -214,7 +218,7 @@ input{border:3px solid #8f6f5d;border-radius:14px;padding:6px 12px;font-size:cal
 @media(max-width:480px){.pill.mute{display:none}header{flex-wrap:wrap}#ttl{flex:1 0 auto;white-space:nowrap}.hud .pill{flex:none;font-size:min(calc(17px*var(--z)),20px);padding-inline:11px}.hud .icon{padding:0}}
 .hc{--hoopoe:#000;--land:#000!important;--ok:#005c1e;--bad:#a00000}
 .hc .scn,.hc #ground{display:none}.hc #map,.hc #play{background:#000!important}
-.hc #ttl,.hc legend{color:#fff}
+.hc #ttl,.hc legend{color:#fff}.hc dialog:not(#par) legend{color:#000}
 .hc .pill,.hc .seg button,.hc #status,.hc #track,.hc .tp,.hc #topic,.hc #say,.hc #pad button,.hc .sw,.hc .pl{background:#fff;color:#000;border:2px solid #000;box-shadow:none}
 .hc .seg button[aria-pressed=true],.hc .pl[aria-pressed=true]{background:#ffe600;color:#000;outline:4px solid #ffe600}
 .hc .go,.hc #pad .check{background:#ffe600;color:#000;border:2px solid #000;box-shadow:none}
@@ -300,13 +304,13 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
 </head>
 <body>
 <a class="skip" id="skip" href="#home">דילוג לתרגול</a>
-<div class="sr" id="live" role="status" aria-live="polite" data-clarity-mask="true"></div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
 <main id="home">
   <div class="wrap">
     <header>
       <div id="ttl"><h1>מסע הדוכיפת</h1><p>לימוד חשבון ואנגלית ליסודי</p></div>
       <button class="pill cn"><i class="coin"></i><span class="sr">מטבעות:</span><span id="total"></span></button>
-      <button class="pill" id="who" aria-label="החלפת שחקן" data-clarity-mask="true"><span></span></button>
+      <button class="pill" id="who" aria-label="החלפת שחקן"><span></span></button>
       <div class="tools">
       <div class="pill" id="streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 2.5c.6 3.3 3.2 4.9 4.8 7.400 1.900 3 1.300 7.200-1.600 9.300-3 2.200-7.600 1.600-9.500-1.600C3.900 14.700 5.300 11 7.600 9c.2 1.700.9 3 2.200 3.800C9.400 9.300 10.300 5.300 12 2.500z" fill="#f06b28"/><path class="fi" d="M12.200 12.300c1.700 1.600 3 3.200 2.600 5.100-.4 1.800-2.100 2.800-3.700 2.500-1.700-.3-2.700-1.800-2.300-3.500.3-1.300 1.200-1.800 1.600-3 .5.8 1 1.200 1.700 1.300-.2-.8-.1-1.600.1-2.400z" fill="#ffc928"/></svg><span id="skn" aria-hidden="true"></span><span class="sr" id="skl"></span></div>
       <button class="pill" id="how2" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.400-1.200 1-1.200 1.900v.4"/><circle cx="12" cy="17.300" r=".6" fill="currentColor"/></svg><span>איך משחקים?</span></button>
@@ -317,7 +321,7 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
     </header>
     <div id="ibn" role="note" hidden><p id="ibt"></p><a id="ibg" hidden>לפתיחה בדפדפן, כדי לשמור את ההתקדמות</a><button id="ibx" aria-label="סגירת ההודעה">×</button></div>
     <div id="top2">
-      <div id="guide"><button id="hb" aria-label="הדוכיפת"></button><p id="bub" data-clarity-mask="true"></p></div>
+      <div id="guide"><button id="hb" aria-label="הדוכיפת"></button><p id="bub"></p></div>
       <div id="htb"><button id="howto" aria-haspopup="dialog"><i class="pi" aria-hidden="true"></i><span><b>חדשים כאן? ככה משחקים</b><span>סרטון הדרכה קצר, דקה אחת</span></span></button><button id="htx" aria-label="סגירת ההודעה על סרטון ההדרכה">×</button></div>
     </div>
     <div id="pick">
@@ -341,7 +345,7 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
     <div id="books" class="bks"></div>
     <div id="fbx"><div><b>יש לכם רעיון לשיפור?</b><span>מצאתם טעות, או שמשהו קשה מדי? ספרו לנו.</span></div><button class="pill" id="fbo" aria-haspopup="dialog">לכתיבת ביקורת</button></div>
     <button id="how3" aria-haspopup="dialog" hidden>סרטון: איך משחקים?</button>
-    <p class="small" style="margin-top:22px">האתר סופר כניסות באופן כללי בעזרת GoatCounter, ובודק איך משתמשים במשחק בעזרת Microsoft Clarity, בלי שמות השחקנים. שמות השחקנים, התשובות וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
+    <p class="small" style="margin-top:22px">האתר סופר כמה כניסות היו, באופן כללי בלבד, בעזרת GoatCounter. הוא לא מקליט את המסך ולא עוקב אחרי הלחיצות. שמות השחקנים, התשובות וההתקדמות נשארים במכשיר. רק ביקורת שבוחרים לשלוח יוצאת ממנו.</p>
     <p class="small" id="copy">© 2026 הבטאמו יוסף. כל הזכויות שמורות.</p>
   </div></section>
 </main>
@@ -357,13 +361,13 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
 </main>
 
 <dialog id="up" aria-labelledby="uph"></dialog>
-<dialog id="cert" aria-labelledby="cth" data-clarity-mask="true"></dialog>
-<dialog id="players" aria-labelledby="plh" data-clarity-mask="true"></dialog>
+<dialog id="cert" aria-labelledby="cth"></dialog>
+<dialog id="players" aria-labelledby="plh"></dialog>
 <dialog id="a11y" aria-labelledby="ach"></dialog>
-<dialog id="fb" aria-labelledby="fbh" data-clarity-mask="true"></dialog>
+<dialog id="fb" aria-labelledby="fbh"></dialog>
 <dialog id="book" aria-labelledby="bkt"></dialog>
 <dialog id="vid" aria-labelledby="vdt"></dialog>
-<dialog id="par" aria-labelledby="prh" data-clarity-mask="true"></dialog>
+<dialog id="par" aria-labelledby="prh"></dialog>
 
 <script>
 {
@@ -408,20 +412,20 @@ const colSub=(a,b)=>{const s=['כותבים את המספרים זה מתחת ל
 const mulSteps=(a,b)=>{const c=a*b;
   if(a==10||b==10)return[`כשכופלים ב־10, כל יחידה הופכת לעשרת.`,m(`${a} × ${b} = ${c}`)];
   if(a>5)return[`מפרקים את ${a}: ${m(`${a} = 5 + ${a-5}`)}`,m(`5 × ${b} = ${5*b}`),m(`${a-5} × ${b} = ${(a-5)*b}`),`מחברים: ${m(`${5*b} + ${(a-5)*b} = ${c}`)}`];
-  return[`${m(`${a} × ${b}`)} פירושו ${a} קבוצות של ${b}.`,a>1?`מחברים: ${m(`${Array(a).fill(b).join(' + ')} = ${c}`)}`:'',m(`${a} × ${b} = ${c}`)].filter(Boolean)};
+  return[`${m(`${a} × ${b}`)} פירושו ${nn(a,'קבוצה אחת','קבוצות')} של ${b}.`,a>1?`מחברים: ${m(`${Array(a).fill(b).join(' + ')} = ${c}`)}`:'',m(`${a} × ${b} = ${c}`)].filter(Boolean)};
 const mul1Steps=(a,b)=>{const p=[...String(a)].map((d,i,A)=>d*10**(A.length-1-i)).filter(Boolean);
   return[`מפרקים את ${a}: ${m(p.join(' + '))}`,...p.map(x=>m(`${x} × ${b} = ${x*b}`)),`מחברים: ${m(`${p.map(x=>x*b).join(' + ')} = ${a*b}`)}`]};
 const divSteps=(a,b)=>{const s=[`מחלקים ספרה אחר ספרה, משמאל לימין.`];let R=0,started=0;
   for(const d of String(a)){const cur=R*10+ +d,q=cur/b|0;if(!q&&!started){R=cur;continue}
-    s.push(`${started?`מורידים את הספרה ${d} ומקבלים ${cur}. `:''}${m(`${cur} : ${b}`)} — נכנס ${q} פעמים${cur-q*b?`, ונשאר ${cur-q*b}`:''}. כותבים ${q} בתוצאה.`);started=1;R=cur-q*b}
+    s.push(`${started?`מורידים את הספרה ${d} ומקבלים ${cur}. `:''}${m(`${cur} : ${b}`)} — נכנס ${nn(q,'פעם אחת','פעמים')}${cur-q*b?`, ונשאר ${cur-q*b}`:''}. כותבים ${q} בתוצאה.`);started=1;R=cur-q*b}
   s.push(`${m(`${a} : ${b} = ${a/b|0}`)}${R?` ושארית ${R}`:''}`);s.push(`בדיקה: ${m(`${a/b|0} × ${b}${R?` + ${R}`:''} = ${a}`)}`);return s};
 
 const G={
 add:M=>{const a=r(1,M-1),b=r(1,Math.min(M-a,M>10?9:M));const[x,y]=Math.random()<.5&&a<10?[b,a]:[a,b];return{t:`חיבור עד ${M}`,q:eq(`${x} + ${y} = {0}`),a:[x+y],s:addSteps(x,y),v:dots(x,y)}},
 sub:M=>{const a=r(M>10?11:2,M),b=r(1,Math.min(a-1,M>10?9:a));return{t:`חיסור עד ${M}`,q:eq(`${a} − ${b} = {0}`),a:[a-b],s:subSteps(a,b),v:dots(a-b,b,1)}},
 miss:M=>{const c=r(M>10?8:3,M),a=r(1,c-1);return{t:'המספר החסר',q:eq(`${a} + {0} = ${c}`),a:[c-a],s:[`מחפשים כמה צריך להוסיף ל־${a} כדי להגיע ל־${c}.`,`זה אותו דבר כמו לחסר: ${m(`${c} − ${a} = ${c-a}`)}`,`בדיקה: ${m(`${a} + ${c-a} = ${c}`)}`],v:dots(a,c-a)}},
-cmp:M=>{const a=r(0,M),b=Math.random()<.15?a:r(0,M),x=a>b?'>':a<b?'<':'=';return{t:'גדול, קטן או שווה',cmp:1,q:eq(`${a} {0} ${b}`),a:[x],s:[M>10&&a>9&&b>9&&(a/10|0)!=(b/10|0)?`משווים קודם את העשרות: ב־${a} יש ${a/10|0} עשרות, וב־${b} יש ${b/10|0}.`:`משווים בין ${a} לבין ${b}.`,a==b?'המספרים זהים, לכן הסימן הוא שווה.':`${Math.max(a,b)} גדול יותר. הצד הפתוח של הסימן פונה אל המספר הגדול.`,m(`${a} ${x.replace('<','&lt;')} ${b}`)],v:M<=10?`${dots(a,0)}<br>${dots(0,b)}`:''}},
-tens:()=>{const p=Math.random()<.5,a=r(2,9),b=r(1,p?10-Math.min(a,9):a-1),c=p?a+b:a-b,o=p?'+':'−';return{t:'עשרות שלמות',q:eq(`${a}0 ${o} ${b}0 = {0}`),a:[c*10],s:[`חושבים בעשרות: ${a} עשרות ו־${b} עשרות.`,m(`${a} ${o} ${b} = ${c}`),`${c} עשרות הן ${c*10}, ולכן ${m(`${a}0 ${o} ${b}0 = ${c*10}`)}`]}},
+cmp:M=>{const a=r(0,M),b=Math.random()<.15?a:r(0,M),x=a>b?'>':a<b?'<':'=';return{t:'גדול, קטן או שווה',cmp:1,q:eq(`${a} {0} ${b}`),a:[x],s:[M>10&&a>9&&b>9&&(a/10|0)!=(b/10|0)?`משווים קודם את העשרות: ב־${a} יש ${nn(a/10|0,'עשרת אחת','עשרות')}, וב־${b} יש ${b/10|0}.`:`משווים בין ${a} לבין ${b}.`,a==b?'המספרים זהים, לכן הסימן הוא שווה.':`${Math.max(a,b)} גדול יותר. הצד הפתוח של הסימן פונה אל המספר הגדול.`,m(`${a} ${x.replace('<','&lt;')} ${b}`)],v:M<=10?`${dots(a,0)}<br>${dots(0,b)}`:''}},
+tens:()=>{const p=Math.random()<.5,a=r(2,9),b=r(1,p?10-Math.min(a,9):a-1),c=p?a+b:a-b,o=p?'+':'−';return{t:'עשרות שלמות',q:eq(`${a}0 ${o} ${b}0 = {0}`),a:[c*10],s:[`חושבים בעשרות: ${nn(a,'עשרת אחת','עשרות')} ו־${nn(b,'עשרת אחת','עשרות')}.`,m(`${a} ${o} ${b} = ${c}`),`${c==1?'עשרת אחת היא':`${c} עשרות הן`} ${c*10}, ולכן ${m(`${a}0 ${o} ${b}0 = ${c*10}`)}`]}},
 three:()=>{const a=r(2,9),b=10-a,c=r(2,9),z=pick([[a,b,c],[a,c,b],[c,a,b]]);return{t:'חיבור שלושה מספרים',q:eq(`${z.join(' + ')} = {0}`),a:[10+c],s:['מחפשים שני מספרים שנותנים יחד 10.',m(`${a} + ${b} = 10`),m(`10 + ${c} = ${10+c}`)]}},
 // carry: 0 בלי המרה, 1 עם המרה
 addC:(lo,hi,carry)=>{let a,b,n=0;do{a=r(lo,hi);b=r(lo,hi)}while(n++<500&&(a+b>hi+(hi<999?1:0)||carry!==undefined&&(a%10+b%10>9)!=!!carry||!carry&&hi<1000&&(a/10%10|0)+(b/10%10|0)>9));return{t:hi>99?'חיבור מספרים גדולים':carry?'חיבור עם המרה':'חיבור עד 100',q:eq(`${a} + ${b} = {0}`),a:[a+b],...colAdd(a,b)}},
@@ -454,7 +458,7 @@ fdiv:()=>{const d=r(2,9),e=r(2,9),a=r(1,d-1),b=r(1,e-1),g=gcd(a*e,d*b);return{t:
 dadd:p=>{const k=r(1,2),j=r(1,2),K=Math.max(k,j);let a=r(11,99*10**(k-1)),b=r(11,99*10**(j-1));if(a%10==0)a++;if(b%10==0)b++;let A=a*10**(K-k),B=b*10**(K-j);if(!p&&A<=B){[A,B]=[B,A];if(A==B)A+=3}const c=p?A+B:A-B,o=p?'+':'−',f=n=>(n/10**K).toFixed(K);return{t:p?'חיבור עשרוניים':'חיסור עשרוניים',dec:1,q:eq(`${dec(A,K)} ${o} ${dec(B,K)} = {0}`),a:[+dec(c,K)],s:[`כותבים נקודה מתחת לנקודה, עם אותו מספר ספרות אחריה: ${m(`${f(A)} ${o} ${f(B)}`)}`,`${p?'מחברים':'מחסרים'} כאילו אין נקודה: ${m(`${A} ${o} ${B} = ${c}`)}`,`מחזירים את הנקודה, ${K==1?'ספרה אחת':'שתי ספרות'} מימין: ${m(f(c))}`]}},
 d10:()=>{let a;do a=r(11,999);while(a%10==0);const k=r(1,2),z=pick([10,100]),p=Math.random()<.6,o=p?'×':':',K=p?k:k+(z==10?1:2),x=p?a*z:a;return{t:'עשרוניים ב־10 וב־100',dec:1,q:eq(`${dec(a,k)} ${o} ${z} = {0}`),a:[+dec(x,K)],s:[`ב־${z} יש ${z==10?'אפס אחד':'שני אפסים'}, לכן הנקודה זזה ${z==10?'מקום אחד':'שני מקומות'}.`,p?'בכפל המספר גדל, והנקודה זזה ימינה.':'בחילוק המספר קטן, והנקודה זזה שמאלה.',m(`${dec(a,k)} ${o} ${z} = ${dec(x,K)}`)]}},
 dmul:h=>{let a;do a=r(12,h?49:99);while(a%10==0);const b=r(2,9),K=h?2:1,B=h?dec(b,1):b;return{t:'כפל עשרוניים',dec:1,q:eq(`${dec(a,1)} × ${B} = {0}`),a:[+dec(a*b,K)],s:[`כופלים בלי הנקודה: ${m(`${a} × ${b} = ${a*b}`)}`,h?'בשני המספרים יחד יש שתי ספרות אחרי הנקודה.':'יש ספרה אחת אחרי הנקודה.',`מחזירים את הנקודה: ${m(dec(a*b,K))}`]}},
-pct:h=>{const p=h?pick([5,15,20,30,35,40,60,70,75,80]):pick([10,20,25,50]),W=h?r(2,20)*20:pick([20,40,60,80,100,120,160,200,300,400]),v=p*W/100;return{t:'אחוזים מכמות',q:`כמה הם ${m(p+'%')} מתוך ${W}?${EQ('{0}')}`,a:[v],s:h||p==20?[`מוצאים קודם ${m('10%')}: ${m(`${W} : 10 = ${W/10}`)}`,p%10?`${m('5%')} הם חצי מזה: ${m(W/20)}`:`${m(p+'%')} הם ${p/10} פעמים ${m('10%')}.`,p==5?`לכן ${m('5%')} הם ${v}.`:p%10?`${m(`${p/10|0} × ${W/10} + ${W/20} = ${v}`)}`:m(`${p/10} × ${W/10} = ${v}`)]:[`${m(p+'%')} הם ${m(fr(1,100/p))} מהשלם.`,m(`${W} : ${100/p} = ${v}`)]}},
+pct:h=>{const p=h?pick([5,15,20,30,35,40,60,70,75,80]):pick([10,20,25,50]),W=h?r(2,20)*20:pick([20,40,60,80,100,120,160,200,300,400]),v=p*W/100;return{t:'אחוזים מכמות',q:`כמה הם ${m(p+'%')} מתוך ${W}?${EQ('{0}')}`,a:[v],s:h||p==20?[`מוצאים קודם ${m('10%')}: ${m(`${W} : 10 = ${W/10}`)}`,p%10?`${m('5%')} הם חצי מזה: ${m(W/20)}`:`${m(p+'%')} הם ${nn(p/10,'פעם אחת','פעמים')} ${m('10%')}.`,p==5?`לכן ${m('5%')} הם ${v}.`:p%10?`${m(`${p/10|0} × ${W/10} + ${W/20} = ${v}`)}`:m(`${p/10} × ${W/10} = ${v}`)]:[`${m(p+'%')} הם ${m(fr(1,100/p))} מהשלם.`,m(`${W} : ${100/p} = ${v}`)]}},
 disc:()=>{const p=pick([10,20,25,30,40,50]),W=r(2,20)*20,c=p*W/100,w=pick(['אופניים','מעיל','משחק קופסה','תיק גב','כדורסל']);return{t:'הנחות באחוזים',q:`המחיר של ${w} הוא ${W} שקלים. במבצע יש הנחה של ${m(p+'%')}. מה המחיר אחרי ההנחה?${EQ('{0}','<small>שקלים</small>')}`,a:[W-c],s:[`מחשבים את ההנחה: ${m(`${W} × ${p} : 100 = ${c}`)}`,`מורידים אותה מהמחיר: ${m(`${W} − ${c} = ${W-c}`)}`,`המחיר החדש: ${W-c} שקלים.`]}},
 avg:()=>{const n=r(3,4),M=r(6,30);let a;do{a=Array.from({length:n-1},()=>M+r(-5,5));a.push(n*M-a.reduce((x,y)=>x+y))}while(a[n-1]<1);const S=n*M;return{t:'ממוצע',q:`מה הממוצע של המספרים ${m(a.join(', '))}?${EQ('{0}')}`,a:[M],s:[`מחברים הכול: ${m(`${a.join(' + ')} = ${S}`)}`,`יש ${n} מספרים, לכן מחלקים ב־${n}.`,m(`${S} : ${n} = ${M}`)]}},
 avgM:()=>{const M=r(70,90),a=M+r(-9,9),b=M+r(-9,9),c=3*M-a-b;return c>100||c<40?G.avgM():{t:'ממוצע עם מספר חסר',q:`הממוצע של שלושה מבחנים הוא ${M}. בשני הראשונים הציונים היו ${a} ו־${b}. מה הציון במבחן השלישי?${EQ('{0}')}`,a:[c],s:[`סכום כל הציונים: ${m(`3 × ${M} = ${3*M}`)}`,`סכום השניים הידועים: ${m(`${a} + ${b} = ${a+b}`)}`,`ההפרש הוא הציון החסר: ${m(`${3*M} − ${a+b} = ${c}`)}`]}},
@@ -572,7 +576,7 @@ past:()=>{const v=pick([['play','football'],['watch','a film'],['clean','the roo
 irr:()=>{const T=parse('go,went|eat,ate|see,saw|drink,drank|buy,bought|come,came|make,made|run,ran|write,wrote|have,had|take,took|give,gave|sleep,slept|swim,swam|speak,spoke|find,found|think,thought|get,got|sing,sang'),x=pick(T),o=pick(T.filter(y=>y!=x));return ch('עבר: פעלים יוצאי דופן','מה צורת העבר של הפועל?',`<span class="big">${x[0]}</span>{0}`,x[1],[ed(x[0]),x[0]=='have'?'has':es(x[0]),o[1]],[`זה פועל יוצא דופן, ולכן לא מוסיפים לו ${en('ed')}. צריך לזכור את הצורה שלו.`,`${en(x[0])} ← ${en(x[1])}`],{say:x[0]})},
 irs:()=>{const x=pick([['Yesterday we {0} to the beach.','go','went','goes'],['Last night I {0} pizza.','eat','ate','eating'],['Last week she {0} a new dress.','buy','bought','buys'],['Two days ago they {0} a rainbow.','see','saw','seeing'],['Yesterday he {0} a letter.','write','wrote','writes'],['Last year Dan {0} in the sea.','swim','swam','swims'],['Last night the baby {0} well.','sleep','slept','sleeping']]);return gap('עבר במשפטים',FILL,x[0],x[2],[x[1],x[3],ed(x[1])],['במשפט יש מילה שמראה שזה כבר קרה, לכן צריך פועל בעבר. זה פועל יוצא דופן.',`${en(x[1])} ← ${en(x[2])}`])},
 fut:()=>{const x=pick([['visit','Grandma','visited'],['play','football','played'],['go','to the zoo','went'],['buy','a present','bought'],['cook','dinner','cooked']]),w=pick([['Tomorrow','מחר'],['Next week','בשבוע הבא'],['Next summer','בקיץ הבא']]);return gap('עתיד',FILL,`${w[0]} ${pick(['we','I','they'])} {0} ${x[1]}.`,'will '+x[0],[x[2],x[0]+'ing','did '+x[0]],[`${en(w[0])} פירושו ${w[1]}. זה עוד לא קרה, לכן צריך עתיד.`,`בעתיד כותבים ${en('will')} ואחריו הפועל בלי תוספות: ${en('will '+x[0])}`])},
-did:()=>{const x=pick([['you see the film yesterday?','Did'],['they go to school last week?','Did'],['she call you last night?','Did'],['he play tennis every day?','Does'],['your brother like fish?','Does'],['they live in Eilat now?','Do'],['you usually walk to school?','Do']]);return gap('שאלות: Do, Does, Did',FILL,`{0} ${x[0]}`,x[1],['Do','Does','Did','Are'],[`מחפשים רמז לזמן. ${en('yesterday')} או ${en('last')} מראים על עבר, ואז משתמשים ב־${en('Did')}. בהווה: ${en('Does')} עם ${en('he, she, it')}, ו־${en('Do')} עם השאר.`,`כאן מתאים ${en(x[1])}.`])},
+did:()=>{const x=pick([['you see the film yesterday?','Did'],['they go to school last week?','Did'],['she call you last night?','Did'],['he play tennis every day these days?','Does'],['your brother like fish now?','Does'],['they live in Eilat now?','Do'],['you usually walk to school these days?','Do']]);return gap('שאלות: Do, Does, Did',FILL,`{0} ${x[0]}`,x[1],['Do','Does','Did','Are'],[`מחפשים רמז לזמן. ${en('yesterday')} או ${en('last')} מראים על עבר, ואז משתמשים ב־${en('Did')}. ${en('now')} או ${en('these days')} מראים על הווה. בהווה: ${en('Does')} עם ${en('he, she, it')}, ו־${en('Do')} עם השאר.`,`כאן מתאים ${en(x[1])}.`])},
 modal:()=>{const x=pick([['אסור לרוץ כאן.','You {0} run here.',"mustn't"],['אסור לגעת בזה.','You {0} touch this.',"mustn't"],['כדאי לשתות מים.','You {0} drink water.','should'],['כדאי לישון מוקדם.','You {0} go to bed early.','should'],['חייבים לעצור באור אדום.','You {0} stop at a red light.','must'],['חייבים לחגור חגורה.','You {0} wear a seat belt.','must'],['הציפור יכולה לעוף.','The bird {0} fly.','can'],['הוא יכול לשחות.','He {0} swim.','can']]),H={"mustn't":'אסור','should':'כדאי','must':'חייבים','can':'יכול, יכולה'};return gap('must, should, can',`${x[0]} מה מתאים להשלים?`,x[1],x[2],Object.keys(H),['קוראים את המשפט בעברית ומחפשים: זה חובה, איסור, עצה או יכולת?',`${en(x[2])} = ${H[x[2]]}`])},
 conn:()=>{const x=pick([['I am happy {0} today is my birthday.','because'],["We can't play outside {0} it is raining.",'because'],["I like apples, {0} I don't like bananas.",'but'],['He is small, {0} he is very strong.','but'],['It was raining, {0} we stayed at home.','so'],['I was hungry, {0} I ate a sandwich.','so'],['Do you want tea {0} coffee?','or'],['Is it a cat {0} a dog?','or']]),H={because:'כי',but:'אבל',so:'לכן',or:'או'};return gap('מילות קישור',FILL,x[0],x[1],Object.keys(H),['מה הקשר בין שני החלקים: סיבה, תוצאה, ניגוד או בחירה?',`${en(x[1])} = ${H[x[1]]}`])},
 opp:()=>{const T=[['big','small'],['hot','cold'],['happy','sad'],['fast','slow'],['tall','short'],['clean','dirty'],['easy','difficult'],['early','late'],['cheap','expensive'],['strong','weak'],['full','empty'],['day','night'],['good','bad']],H=parse('big,גדול|small,קטן|hot,חם|cold,קר|happy,שמח|sad,עצוב|fast,מהיר|slow,איטי|tall,גבוה|short,נמוך|clean,נקי|dirty,מלוכלך|easy,קל|difficult,קשה|early,מוקדם|late,מאוחר|cheap,זול|expensive,יקר|strong,חזק|weak,חלש|full,מלא|empty,ריק|day,יום|night,לילה|good,טוב|bad,רע'),t=pick(T),[a,b]=Math.random()<.5?t:[t[1],t[0]],h=x=>H.find(y=>y[0]==x)[1];return ch('הפכים','מה ההפך?',`<span class="big">${a}</span>{0}`,b,T.flat().filter(x=>x!=a),[`${en(a)} = ${h(a)}. מה ההפך בעברית?`,`ההפך הוא ${h(b)}: ${en(b)}`],{say:a})},
@@ -643,11 +647,21 @@ const at=(P,p)=>{const i=Math.min(p|0,P.length-2),t=p-i,q=j=>P[Math.max(0,Math.m
 const chest=(x,y,s,open)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="6" cy="25" rx="42" ry="8" fill="#0003"/>${open?'<path d="M-30-10-34-34q34-22 68 0l-4 24z" fill="#7a3f1d"/><ellipse cy="-6" rx="28" ry="12" fill="#ffc928"/><circle cx="-10" cy="-13" r="8" fill="#ffc928" stroke="#c98500" stroke-width="3"/><circle cx="9" cy="-15" r="8" fill="#ffc928" stroke="#c98500" stroke-width="3"/>':'<path d="M-32 0v-8q0-22 32-22t32 22v8z" fill="#a65a2a"/>'}<path d="M-32-4h64v28h-64z" fill="#8a4a22"/><path d="M8-4h24v28H8z" fill="#7a3f1d"/><path d="M-32-4h64v6h-64zM-22-4h7v28h-7zM15-4h7v28h-7z" fill="#ffc928"/><path d="M-6-6H6V9H-6z" fill="#fff0b8" stroke="#c98500" stroke-width="2"/></g>`;
 
 /* ---------- מצב ---------- */
+// מספר ושם עצם: 1 מקבל צורת יחיד
+const nn=(n,one,many)=>n==1?one:`${n} ${many}`;
 const KEY='duchifat-v1',fresh=n=>({n,s:0,g:0,d:0,t:{}});
 let S={p:[fresh('שחקן 1')],i:0,mute:false},view='home',cur=null,typed=[],act=0,used=[],tries=0,shown=0,done=false,last=[],recent=[],shownPos={},wrong=false,run=0,go=()=>{};
-try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.p?.length){S=x;S.p.forEach(q=>{q.n=String(q.n||'שחקן');q.g=q.g>=0&&q.g<6?q.g|0:0;q.d=q.d>=0&&q.d<3?q.d|0:0;q.t??={};q.s=q.s?1:0});if(!S.p[S.i])S.i=0}}catch{}
+const norm=x=>{if(!x?.p?.length)return null;x.p.forEach(q=>{q.n=String(q.n||'שחקן');q.g=q.g>=0&&q.g<6?q.g|0:0;q.d=q.d>=0&&q.d<3?q.d|0:0;q.t??={};q.s=q.s?1:0});if(!x.p[x.i])x.i=0;return x};
+let lastRaw=null;const gone=new Set();
+try{lastRaw=localStorage.getItem(KEY);const x=norm(JSON.parse(lastRaw));if(x)S=x}catch{}
 if(!S.a||typeof S.a!='object')S.a={};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// משחק בשני חלונות: אם חלון אחר שמר בינתיים, ממזגים ולא דורסים. לכל מסלול נשאר המספר הגבוה של מטבעות
+const mergeIn=x=>{for(const q of x.p){if(gone.has(q.n))continue;const p=S.p.find(o=>o.n==q.n);if(!p){S.p.push(q);continue}
+ for(const[k,v]of Object.entries(q.t||{}))if(!p.t[k]||(v?.c|0)>(p.t[k].c|0))p.t[k]=v;
+ if(q.h){p.h??={};for(const[k,v]of Object.entries(q.h))if(!p.h[k]||(v?.n|0)>(p.h[k].n|0))p.h[k]=v}
+ if(q.hs){p.hs??={};for(const[k,v]of Object.entries(q.hs))if(!p.hs[k]||(v?.[1]|0)>(p.hs[k][1]|0))p.hs[k]=v}
+ if(q.lc){p.lc??={};for(const[k,v]of Object.entries(q.lc))p.lc[k]=Math.max(p.lc[k]|0,v|0)}}};
+const save=()=>{try{const raw=localStorage.getItem(KEY);if(raw&&raw!==lastRaw){const x=norm(JSON.parse(raw));if(x)mergeIn(x)}lastRaw=JSON.stringify(S);localStorage.setItem(KEY,lastRaw)}catch{}};
 const P=()=>S.p[S.i],tk=(g,d)=>`${P().s?'e':''}${g}-${d}`,trk=()=>P().t[tk(P().g,P().d)]??={c:0,s:{}},sum=(p,s)=>Object.entries(p.t).reduce((a,[k,x])=>a+(s==null||(k[0]=='e')==!!s?x.c:0),0),LS=(g,d)=>(P().s?TE:TR)[g][d];
 
 /* ---------- רצף ימים וסיכום להורים: לכל שחקן, h = יומן לפי יום, hs = סיכום נושאים מלפני היומן ---------- */
@@ -755,7 +769,7 @@ const drawMap=()=>{const box=$('#map'),W=box.clientWidth;if(!W)return;const nar=
  const node=(p,i)=>{const dn=i<target&&i<st||target==10,nw=i==st&&target<10;return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><ellipse cx="4" cy="8" rx="${R+2}" ry="${R*.8}" fill="#0003"/><g class="${nw?'now':''}"><circle r="${R}" cy="4" fill="${dn?'#a86f00':nw?'#22140f':'#a08372'}" stroke="${dn?'#a86f00':nw?'#22140f':'#a08372'}" stroke-width="5"/><circle r="${R}" fill="${dn?'#ffc928':nw?'#fff':'#f3e5db'}" stroke="${dn?'#c98500':nw?'#22140f':'#b99c8b'}" stroke-width="5"/><text y="8" text-anchor="middle" font-size="23" font-weight="700" fill="${dn||nw?'#22140f':'#6d5649'}">${i+1}</text>${dn?`<path d="M${-R*.62} ${-R*.45}A${R*.77} ${R*.77} 0 0 1 ${R*.2} ${-R*.74}" stroke="#fff6cf" stroke-width="4" stroke-linecap="round" fill="none"/>`:''}</g></g>`};
  const bw=nar?84:112,bh=bw*110/130;
  box.style.background=LAND[d];
- box.innerHTML=`<svg viewBox="0 0 ${w} ${h}" font-family="Fredoka,Arial" role="img" aria-label="מפת ההתקדמות: ${target==10?'כל 10 השלבים הושלמו':`שלב ${st+1} מתוך 10, ${c%10} מטבעות מתוך 10`}"><g class="scn">${scene(d,w,h,'sky')}
+ box.innerHTML=`<svg viewBox="0 0 ${w} ${h}" font-family="Fredoka,Arial" role="img" aria-label="מפת ההתקדמות: ${target==10?'כל 10 השלבים הושלמו':`שלב ${st+1} מתוך 10, ${nn(c%10,'מטבע אחד','מטבעות')} מתוך 10`}"><g class="scn">${scene(d,w,h,'sky')}
  ${scatter(d,w,h*.5,h*.98,nar?44:80,curve(N,10))}${life(d,w,h,nar)}${TT.map(([x,y,s])=>tree(d,x*w,y*h,s)).join('')}</g>
  <path d="${line(curve(N,10))}" fill="none" stroke="#0002" stroke-width="${R}" stroke-linecap="round" transform="translate(3 6)"/>
  <path d="${line(curve(N,10))}" fill="none" stroke="#fff3df" stroke-width="${R*.8}" stroke-linecap="round" stroke-linejoin="round"/>
@@ -854,7 +868,8 @@ const solve=()=>{const e=$('#sol'),n=cur.s.length,end=shown>=n;$('#side').hidden
 const reveal=()=>{if(done)return;if(!tries++)tally(false);peek();save();done=true;used=[];typed=typed.map(()=>'');slotsIn();say('');shown=1;solve();$('#sol').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
 const play=only=>{pin=only??null;pinN=10;const t=trk();delete t.fin;save();if(t.c&&t.c%100==0)delete shownPos[`${S.i}-${tk(P().g,P().d)}`];view='play';run=0;recent=[];$('#run').textContent='';$('#home').hidden=true;$('#play').hidden=false;scrollTo(0,0);strip();next()};
 const levelUp=()=>{const t=trk(),fin=t.c%100==0,all=t.c==100&&wonAll(P().g),s=(t.c%100/10|0)+1;beep(523,659,784,1047,1319);$('#up').innerHTML=`${fin?`<svg viewBox="-46 -44 92 78" style="width:190px">${chest(0,0,1,true)}</svg>`:`<div class="bird">${birdSVG(-1)}</div>`}<h2 id="uph">${all?`סיימתם את כיתה ${GR[P().g]}׳ ב${SUB[P().s]}!`:fin?'מצאתם את האוצר!':`עליתם לשלב ${s}!`}</h2><p>${all?'כל שלושת האוצרות אצלכם, ומחכה לכם תעודת סיום.':fin?`100 מטבעות ב${WORLD[P().d]}, ומחכה לכם תעודה. ${P().d<2?`אפשר לנסות עכשיו גם את הרמה ה${DFA[P().d+1]}.`:'זאת הרמה הגבוהה ביותר בכיתה.'}`:`אספתם 10 מטבעות, והדוכיפת ממשיכה במפה.`}</p>${fin?`<button class="go" id="tocert" data-cert="${P().g}" ${all?'':`data-lv="${P().d}"`}>לתעודה שלי</button><div class="row"><button class="dark" id="tomap">לראות במפה</button></div>`:'<button class="go" id="tomap">לראות במפה</button>'}${fin?'':'<div class="row"><button class="dark" id="more">ממשיכים לפתור</button></div>'}`;$('#up').showModal();confetti($('#up'))};
-const players=()=>{const e=$('#players');e.innerHTML=`<h2 id="plh">מי משחק?</h2>${S.p.map((p,i)=>`<div class="row"><button class="pl" data-p="${i}" aria-pressed="${i==S.i}"><span>${esc(p.n)}</span><span>${sum(p)} מטבעות</span></button>${S.p.length>1?`<button class="del" data-x="${i}" aria-label="מחיקת ${esc(p.n)}">מחיקה</button>`:''}</div>`).join('')}<form class="row"><input id="pname" maxlength="14" placeholder="שם של שחקן חדש" aria-label="שם של שחקן חדש" autocomplete="off"><button class="dark">הוספה</button></form><div class="row"><button class="how" id="ren">שינוי השם הנוכחי לשם שנכתב</button></div><p class="small">ההתקדמות נשמרת בדפדפן במכשיר הזה.</p><button class="go" id="pclose">סגירה</button>`;if(!e.open)e.showModal()};
+let delAsk=-1,delAt=0;
+const players=(ask=-1)=>{delAsk=ask;delAt=Date.now();const e=$('#players');e.innerHTML=`<h2 id="plh">מי משחק?</h2>${S.p.map((p,i)=>i==ask?`<div class="ask" role="alert"><p>למחוק את <b>${esc(p.n)}</b>? כל המטבעות וההתקדמות יימחקו, ואי אפשר לבטל את זה.</p><div class="row"><button class="del2" data-xy="${i}">כן, למחוק</button><button class="dark" data-xn="1">ביטול</button></div></div>`:`<div class="row"><button class="pl" data-p="${i}" aria-pressed="${i==S.i}"><span>${esc(p.n)}</span><span>${nn(sum(p),'מטבע אחד','מטבעות')}</span></button>${S.p.length>1?`<button class="del" data-x="${i}" aria-label="מחיקת ${esc(p.n)}">מחיקה</button>`:''}</div>`).join('')}<form class="row"><input id="pname" maxlength="14" placeholder="שם של שחקן חדש" aria-label="שם של שחקן חדש" autocomplete="off"><button class="dark">הוספה</button></form><div class="row"><button class="how" id="ren">שינוי השם הנוכחי לשם שנכתב</button></div><p class="small">ההתקדמות נשמרת בדפדפן במכשיר הזה.</p><button class="go" id="pclose">סגירה</button>`;if(!e.open)e.showModal()};
 
 /* ---------- אירועים ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
@@ -868,8 +883,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(D.k)key(D.k);else if(D.i){if(!done){wipe();act=+D.i;slotsIn()}}
  else if(b.classList.contains('mute')){S.mute=!S.mute;save();mute();beep(660)}
  else if(D.p){S.i=+D.p;save();$('#players').close();home();greet()}
- else if(D.x){if(b.dataset.sure){S.p.splice(+D.x,1);if(S.i>=+D.x&&S.i)S.i--;shownPos={};save();players();home();$('#pname').focus()}else{b.dataset.sure=1;b.textContent='למחוק?';b.setAttribute('aria-label','לחיצה נוספת תמחק את השחקן')}}
- else switch(b.id){case'start':play();break;case'hb':sayB($('#bub').textContent,'hop');break;case'back':home();$('#start').focus({preventScroll:true});break;case'aclose':$('#a11y').close();break;case'areset':S.a={};applyA();save();menu();$('#areset').focus();break;case'nextq':go();break;case'hear':if(!speak(hearT(),'en'))say('במכשיר הזה אין קול באנגלית.');break;case'say':if(!sayNow())say('במכשיר הזה אין קול עברי להקראה.');break;case'how':reveal();break;case'who':players();break;case'csave':saveCert();break;case'cclose':$('#cert').close();break;case'pclose':$('#players').close();break;
+ else if(D.x){players(+D.x);$('[data-xn]').focus()}
+ else if(D.xn){const i=delAsk;players();$(`[data-x="${i}"]`)?.focus()}
+ else if(D.xy){if(Date.now()-delAt<900||+D.xy!=delAsk)return;const i=+D.xy;gone.add(S.p[i].n);S.p.splice(i,1);if(S.i>=i&&S.i)S.i--;shownPos={};save();players();home();$('#pname').focus()}
+ else switch(b.id){case'start':play();break;case'hb':sayB($('#bub').textContent,'hop');break;case'back':home();$('#start').focus({preventScroll:true});break;case'aclose':$('#a11y').close();break;case'areset':S.a={};applyA();save();menu();$('#areset').focus();break;case'nextq':go();break;case'hear':if(!speak(hearT(),'en'))say('במכשיר הזה אין קול באנגלית.');break;case'say':if(!sayNow())say('במכשיר הזה אין קול עברי להקראה.');break;case'how':reveal();break;case'who':players();break;case'csave':saveCert();break;case'cclose':$('#cert').close();break;case'pclose':delAsk=-1;$('#players').close();break;
   case'step':if(shown>=cur.s.length)next(cur.i);else{shown++;solve()}break;
   case'tomap':$('#up').close();home();$('#start').focus({preventScroll:true});scrollTo(0,0);$('#map').scrollIntoView({block:'nearest'});break;case'more':$('#up').close();break;
   case'ren':{const n=$('#pname').value.trim();if(n){P().n=n;save();players();home()}else $('#pname').focus()}}});
@@ -901,7 +918,7 @@ const parForgot=(msg='')=>{PX.mode='';const a=r(23,48),b=r(13,19),c=r(112,189);P
 const parMain=f=>{PX.k=null;const p=S.p[PX.i]??=P(),W=parRange(p,7),T=parRange(p,30).t,w=weak(T),mx=Math.max(1,...W.w.map(x=>x[1])),keys=Object.keys(T).filter(k=>T[k][1]).sort((a,b)=>T[b][1]-T[a][1]),dn=k=>['א','ב','ג','ד','ה','ו','ש'][new Date(k+'T12:00').getDay()]+'׳';
  parShow(`${parHead(`הלוח של ${esc(p.n)}`,'סגירה','x')}${S.p.length>1?`<div class="seg" role="group" aria-label="בחירת ילד">${S.p.map((q,i)=>`<button data-par="p${i}" aria-pressed="${i==PX.i}">${esc(q.n)}</button>`).join('')}</div>`:''}
 <div class="k3"><div><b>${W.n}</b><span>תרגילים נפתרו ב־7 ימים</span></div><div><b>${W.days}</b><span>ימי תרגול ב־7 ימים</span></div><div><b>${W.a?Math.round(W.f/W.a*100)+'%':'–'}</b><span>הצלחה בניסיון ראשון</span></div></div>
-<div class="cd">${w?`<h3>כדאי לתרגל עכשיו: ${esc(tName(w))}</h3><p class="mu">ב־30 הימים האחרונים ${T[w][0]} מתוך ${T[w][1]} תרגילים נפתרו בניסיון הראשון.</p><button class="go" data-par="g${esc(w)}">מתרגלים את הנושא</button>`:keys.some(k=>T[k][1]>=5)?'<h3>הולך מצוין!</h3><p class="mu">אין כרגע נושא שדורש חיזוק. אפשר להמשיך לשחק, או לנסות רמה גבוהה יותר.</p>':'<h3>עוד אין מספיק נתונים</h3><p class="mu">אחרי כ־5 תרגילים באותו נושא תופיע כאן המלצה מה כדאי לתרגל.</p>'}</div>
+<div class="cd">${w?`<h3>כדאי לתרגל עכשיו: ${esc(tName(w))}</h3><p class="mu">ב־30 הימים האחרונים ${T[w][1]==1?(T[w][0]?'התרגיל היחיד נפתר':'התרגיל היחיד לא נפתר'):`${T[w][0]} מתוך ${T[w][1]} תרגילים נפתרו`} בניסיון הראשון.</p><button class="go" data-par="g${esc(w)}">מתרגלים את הנושא</button>`:keys.some(k=>T[k][1]>=5)?'<h3>הולך מצוין!</h3><p class="mu">אין כרגע נושא שדורש חיזוק. אפשר להמשיך לשחק, או לנסות רמה גבוהה יותר.</p>':'<h3>עוד אין מספיק נתונים</h3><p class="mu">אחרי כ־5 תרגילים באותו נושא תופיע כאן המלצה מה כדאי לתרגל.</p>'}</div>
 <div class="cd"><h3>תרגילים שנפתרו בכל יום</h3><div class="wk" role="img" aria-label="${W.w.map(([k,n],i)=>`${i==6?'היום':'יום '+dn(k)}: ${n}`).join(', ')}">${W.w.map(([k,n],i)=>`<div><u>${n}<i style="height:${Math.round(n/mx*96)}px"></i></u><span>${i==6?'היום':dn(k)}</span></div>`).join('')}</div></div>
 <div class="cd"><h3>לפי נושא</h3><p class="mu">${keys.length?'30 הימים האחרונים. לחיצה על נושא מציגה את הטעויות.':'הנושאים יופיעו כאן אחרי התרגיל הראשון.'}</p>${[0,1].map(s=>{const K=keys.filter(k=>k[0]==s);return K.length?`<h4>${SUB[s]}</h4>${K.map(k=>{const v=T[k],[c,l]=stat(v);return`<button class="to" data-par="t${esc(k)}"><span>${esc(tName(k))}<b class="st ${c}">${l}</b></span><i class="tr"><i style="width:${v[0]/v[1]*100}%"></i></i><span class="mu" style="font-weight:500">${v[0]} מתוך ${v[1]} בניסיון ראשון</span></button>`}).join('')}`:''}).join('')}</div>
 <div class="ft"><p>הנתונים נשמרים רק במכשיר הזה.</p><button class="lk" data-par="new">החלפת קוד הורה</button></div>`,f)};
@@ -948,6 +965,9 @@ if(inApp&&!S.ib&&!S.p.some(p=>sum(p))){if(!andr)$('#ibt').textContent='לשמי�
 $('#ibx').addEventListener('click',()=>{S.ib=1;save();$('#ibn').hidden=true;$('#start').focus({preventScroll:true})});
 let lw=0;const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{const w=$('#map').clientWidth;if(w&&w!=lw){lw=w;drawMap()}}));ro.observe($('#map'));
 addEventListener('resize',()=>{if(view=='play'&&$('#slots')){ground();perch(trk().c%10)}});
+// שמירה מחלון אחר של המשחק: לוקחים את המצב החדש ונשארים עם השחקן של החלון הזה
+addEventListener('storage',e=>{if(e.key!==KEY||e.newValue==null||e.newValue===lastRaw)return;let x=null;try{x=norm(JSON.parse(e.newValue))}catch{}if(!x)return;const me=P()?.n;lastRaw=e.newValue;S=x;if(!S.a||typeof S.a!='object')S.a={};const j=S.p.findIndex(p=>p.n==me);if(j>=0)S.i=j;applyA();
+ if(view=='play'&&$('#cnt')){$('#cnt').textContent=sum(P(),P().s);slots()}else if(view!='play'&&!document.querySelector('dialog[open]'))home();if($('#players').open)players(delAsk<S.p.length?delAsk:-1)});
 const boot=x=>{applyA();prune();save();guide();greet();if(x?.view=='play'&&x.cur&&x.p==S.i){({cur,typed,act,tries,shown,done}=x);used=x.used||[];if(done&&!shown){play();return}view='play';$('#home').hidden=true;$('#play').hidden=false;strip();paint()}else home()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,cur,typed,used,act,tries,shown,done,p:S.i}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
@@ -959,12 +979,6 @@ if(location.hostname.endsWith('.github.io')){
   window.goatcounter={path:'/hoopoe-math-game'};
   const c=document.createElement('script');c.async=true;c.src='https://gc.zgo.at/count.js';
   c.dataset.goatcounter='https://avtamo.goatcounter.com/count';document.body.append(c);
-  // Microsoft Clarity: זמן שהייה ומפות לחיצה. שמות השחקנים מוסתרים בהקלטות
-  (function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window,document,"clarity","script","zyloxissmy");
 }
 </script>
 </body>
