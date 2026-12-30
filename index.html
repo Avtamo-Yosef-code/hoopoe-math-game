@@ -300,6 +300,69 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
 #ibn p,#ibg{color:var(--ink);font-weight:500}#ibg{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
 #ibx{flex:none;width:44px;height:44px;background:none;font-size:22px;line-height:1;color:var(--ink)}.hc #ibn p,.hc #ibg,.hc #ibx{color:#fff}.hc #home #ibn{color:#fff}
 #how3{background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0;margin-top:14px}#how3[hidden]{display:none}#how2.new{background:var(--gold)}.hc #how2.new{background:#ffe600}#htb[hidden],#streak.zero{display:none}
+#nestg{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border-radius:0;box-shadow:none;background:var(--hoopoe);overflow:hidden;text-align:start;inset:0}
+#nestg::backdrop{background:var(--hoopoe)}
+#nestg .nw{height:100%;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));max-width:560px;margin-inline:auto}
+#nestg .nh{display:flex;align-items:center;gap:8px}
+#nestg .nh h2{margin:0;font-size:calc(21px*var(--z));font-weight:700;line-height:1.1;flex:1}
+#nestg .nh small{display:block;font-size:calc(14px*var(--z));font-weight:500}
+#nestg .pill.bump{transform:scale(1.18)}
+#ngSnd{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #22140f33;display:grid;place-items:center;flex:none;padding:0}
+#ngSnd svg{width:24px;height:24px}
+#ngTimer{position:relative;width:54px;height:54px;flex:none}
+#ngTimer svg{width:100%;height:100%;transform:rotate(-90deg)}
+#ngTimer b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:700}
+#ngTimer.low{animation:ngpulse 1s ease infinite}
+@keyframes ngpulse{50%{transform:scale(1.1)}}
+#ngScene{position:relative;flex:1;border-radius:22px;overflow:hidden;background:linear-gradient(#bfe8ff 0%,#e6f6ff 70%,#d9f0c8 70.1%);box-shadow:0 6px 0 #0002;touch-action:none;-webkit-user-select:none;user-select:none}
+#ngScene.gust{animation:ngshake .5s ease 2}
+@keyframes ngshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#ngScene .bg{position:absolute;inset:0;width:100%;height:100%}
+#ngScene .cl{position:absolute;fill:#fff;opacity:.9;animation:ngdrift 30s linear infinite}
+@keyframes ngdrift{from{transform:translateX(-40%)}to{transform:translateX(130%)}}
+#ngWind{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+#ngWind.on{opacity:1}
+#ngWind i{position:absolute;height:4px;border-radius:4px;background:#ffffffd0;width:30%;animation:ngwhoosh .9s linear infinite}
+@keyframes ngwhoosh{from{transform:translateX(-120%)}to{transform:translateX(420%)}}
+#ngNest{position:absolute;left:50%;top:63%;width:min(58%,270px);transform:translateX(-50%);transform-origin:50% 80%;transition:transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#nestg .nest svg{display:block;width:100%;height:auto;overflow:visible}
+#ngNest.bump{transform:translateX(-50%) scale(1.1)}
+#ngNest.sway{animation:ngsway .5s ease 2}
+@keyframes ngsway{25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
+#ngBird{position:absolute;left:0;top:0;width:var(--bw,96px);z-index:15;pointer-events:none;will-change:transform}
+#ngBird .b{display:block;width:100%;transform-origin:50% 60%}
+#ngBird.flying .b{animation:ngflap .18s ease-in-out infinite alternate}
+@keyframes ngflap{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(.9) rotate(3deg)}}
+#ngBird.happy .b{animation:nghop .5s ease}
+@keyframes nghop{35%{transform:translateY(-14px) rotate(-6deg)}65%{transform:scale(1.06,.94)}}
+#nestg .bd svg{display:block;width:100%;height:auto}
+#ngCarry{position:absolute;width:44%;top:18%;left:70%;pointer-events:none}
+#ngBub{position:absolute;left:50%;top:4%;transform:translate(-50%,6px);background:#fff;color:#22140f;border-radius:16px;padding:6px 16px;font-weight:700;font-size:calc(19px*var(--z));box-shadow:0 3px 0 #22140f22;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:30}
+#ngBub.on{opacity:1;transform:translate(-50%,0)}
+#ngBub.gold{background:var(--gold)}
+#nestg .it{position:absolute;left:0;top:0;width:var(--is,68px);height:var(--is,68px);min-height:0;padding:4px;border-radius:50%;background:radial-gradient(#fffffff0 55%,#ffffff00 72%);touch-action:none;z-index:10;will-change:transform}
+#nestg .it svg{width:100%;height:100%;display:block;pointer-events:none}
+#nestg .it.gold{background:radial-gradient(#fff3b0 45%,#ffc92800 72%);filter:drop-shadow(0 0 8px #ffd54a)}
+#nestg .it.picked{z-index:12;background:radial-gradient(#fff 50%,#ffc92855 68%,#ffffff00 72%)}
+#nestg .sp{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:25;animation:ngspark .6s ease-out forwards}
+@keyframes ngspark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#nestg .pl1{position:absolute;direction:ltr;font-weight:700;font-size:22px;color:#1f5a26;pointer-events:none;z-index:25;animation:ngup .8s ease-out forwards;transform:translateX(-50%)}
+@keyframes ngup{to{transform:translate(-50%,-40px);opacity:0}}
+#ngHint{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-weight:700;font-size:calc(17px*var(--z));color:#1f5a26;pointer-events:none;transition:opacity .4s;text-shadow:0 1px 0 #fff;padding:0 8px}
+#nestg .ly{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#22140f55;z-index:40}
+#nestg .cd{background:#fff;border-radius:24px;padding:20px 18px 18px;width:min(100%,380px);text-align:center;box-shadow:0 8px 0 #0002;max-height:100%;overflow:auto}
+#nestg .cd h3{margin:0 0 6px;font-size:calc(25px*var(--z));line-height:1.15}
+#nestg .cd p{margin:6px 0}
+#nestg .cd .big{width:110px;margin:0 auto 4px}
+#nestg .cd .nest{width:min(100%,240px);margin:4px auto 0}
+#nestg .cd .go{width:100%;margin-top:12px}
+#nestg .lk{background:none;text-decoration:underline;font-size:calc(15px*var(--z));min-height:44px;margin-top:4px;color:#6b4a3a}
+#nestg .stg{display:inline-block;background:#fff3df;border-radius:99px;padding:3px 14px;font-weight:700;margin-top:4px}
+#nestg .nt{font-size:calc(14px*var(--z));color:#6b4a3a}
+.brk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;background:#e3f4d6;color:#1f5a26;border-radius:16px;padding:6px 16px;font-weight:700;box-shadow:0 4px 0 #8fcf6a}
+.brk svg{width:46px;flex:none}
+@media(max-height:640px){#nestg .nh small{display:none}#ngTimer{width:46px;height:46px}#nestg .cd .big{width:80px}#nestg .cd .nest{width:190px}}
+.hc #nestg .nh h2{color:#fff}.hc #nestg .cd .go{background:#ffe600}.hc .brk{background:#fff;color:#000;border:2px solid #000;box-shadow:none}.hc #ngHint{color:#000}.hc #nestg .nt,.hc #nestg .lk{color:#000}.hc #ngSnd{border:2px solid #000;box-shadow:none}
 </style>
 </head>
 <body>
@@ -368,6 +431,67 @@ header{padding-block:6px}#top2{margin-bottom:6px}#pick{gap:6px 18px;padding-bloc
 <dialog id="book" aria-labelledby="bkt"></dialog>
 <dialog id="vid" aria-labelledby="vdt"></dialog>
 <dialog id="par" aria-labelledby="prh"></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="ns-twig" viewBox="0 0 60 60"><path d="M8 50 52 12" stroke="#7a4b2a" stroke-width="6" stroke-linecap="round"/><path d="M30 31 22 14M38 24l12 4M20 40l-10-6" stroke="#7a4b2a" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="14" r="3" fill="#6fae3e"/></symbol>
+  <symbol id="ns-leaf" viewBox="0 0 60 60"><path d="M10 50C8 24 26 8 52 8c2 26-14 44-42 42z" fill="#5dab3c"/><path d="M10 50 44 16M24 36l-2-10M32 28l9 1" stroke="#2f6e22" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ns-feather" viewBox="0 0 60 60"><path d="M12 52C10 30 26 10 50 8c0 22-14 40-38 44z" fill="#f7a267"/><path d="M50 8c-4 10-8 14-14 18l4 4c6-4 9-10 10-22z" fill="#22140f"/><path d="M30 32 22 38l3 4 9-7z" fill="#fff"/><path d="M8 56 46 14" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="ns-moss" viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="24" ry="14" fill="#4f9a3a"/><circle cx="18" cy="32" r="10" fill="#6cbb4a"/><circle cx="32" cy="26" r="12" fill="#7cc957"/><circle cx="44" cy="33" r="9" fill="#5fae44"/><circle cx="28" cy="24" r="3" fill="#a8e08a"/></symbol>
+  <symbol id="ns-straw" viewBox="0 0 60 60"><path d="M10 48C22 30 34 20 50 10M8 40C24 28 36 22 54 18M16 54C26 36 38 26 48 22" stroke="#e8b83d" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M14 44 30 34" stroke="#c98500" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="ns-flower" viewBox="0 0 60 60"><path d="M30 34v20" stroke="#3f9148" stroke-width="4" stroke-linecap="round"/><g fill="#ff8fb1"><circle cx="30" cy="16" r="8"/><circle cx="41" cy="24" r="8"/><circle cx="37" cy="37" r="8"/><circle cx="23" cy="37" r="8"/><circle cx="19" cy="24" r="8"/></g><circle cx="30" cy="27" r="7" fill="#ffc928"/></symbol>
+  <symbol id="ns-gold" viewBox="0 0 60 60"><path d="M12 52C10 30 26 10 50 8c0 22-14 40-38 44z" fill="#ffc928" stroke="#c98500" stroke-width="2"/><path d="M20 44C26 34 34 24 46 14" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/><path d="M8 56 46 14" stroke="#c98500" stroke-width="3" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+<dialog id="nestg" aria-labelledby="ngh">
+<div class="nw">
+ <div class="nh">
+  <h2 id="ngh">בונים קן <small>הפסקה קטנה עם הדוכיפת</small></h2>
+  <span class="pill" id="ngCount" aria-live="polite">בקן: 0</span>
+  <button id="ngSnd" aria-label="צלילים"></button>
+  <div id="ngTimer" role="timer" aria-label="זמן שנשאר">
+   <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="23" fill="#fff" stroke="#ffffff66" stroke-width="6"/><circle id="ngRing" cx="27" cy="27" r="23" fill="none" stroke="#3f9148" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg>
+   <b id="ngSecs">60</b>
+  </div>
+ </div>
+ <div id="ngScene">
+  <svg class="bg" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
+   <circle cx="60" cy="60" r="34" fill="#ffd54a"/>
+   <g fill="#5dab3c"><ellipse cx="372" cy="330" rx="50" ry="40"/><ellipse cx="330" cy="350" rx="30" ry="24" fill="#6cbb4a"/><ellipse cx="392" cy="280" rx="32" ry="28"/></g>
+   <path d="M400 420C340 410 250 432 110 440" stroke="#7a4b2a" stroke-width="18" stroke-linecap="round" fill="none"/>
+   <path d="M330 414 360 360" stroke="#7a4b2a" stroke-width="9" stroke-linecap="round"/>
+   <path d="M0 500Q100 480 200 496T400 490V600H0z" fill="#8fcf6a"/>
+   <path d="M0 530Q120 510 220 528T400 522V600H0z" fill="#6cbb4a"/>
+  </svg>
+  <svg class="cl" style="top:7%;width:26%" viewBox="0 0 100 40" aria-hidden="true"><ellipse cx="30" cy="26" rx="26" ry="13"/><ellipse cx="56" cy="18" rx="24" ry="16"/><ellipse cx="78" cy="27" rx="20" ry="11"/></svg>
+  <svg class="cl" style="top:24%;width:18%;animation-delay:-16s;animation-duration:44s" viewBox="0 0 100 40" aria-hidden="true"><ellipse cx="30" cy="26" rx="26" ry="13"/><ellipse cx="56" cy="18" rx="24" ry="16"/><ellipse cx="78" cy="27" rx="20" ry="11"/></svg>
+  <div id="ngWind" aria-hidden="true"><i style="top:14%"></i><i style="top:30%;animation-delay:-.3s"></i><i style="top:44%;animation-delay:-.6s"></i><i style="top:22%;animation-delay:-.45s;width:20%"></i></div>
+  <div id="ngNest" class="nest"></div>
+  <div id="ngBird" class="bd"><div class="b"></div><div id="ngCarry"></div></div>
+  <div id="ngBub" role="status"></div>
+  <div id="ngHint">נוגעים בחלק שעף, והדוכיפת תופסת אותו!</div>
+  <div class="ly" id="ngStart">
+   <div class="cd">
+    <div class="big bd" id="ngSB"></div>
+    <h3>הפסקה קטנה!</h3>
+    <p>זרדים, עלים ונוצות עפים ברוח. נוגעים בהם, והדוכיפת עפה לתפוס ולהביא לקן.</p>
+    <p class="nt">יש דקה אחת. נוצת זהב שווה פי 3!</p>
+    <button class="go" id="ngGo">מתחילים</button>
+    <button class="lk" id="ngSkip">לא עכשיו, חוזרים לתרגול</button>
+   </div>
+  </div>
+  <div class="ly" id="ngEnd" hidden>
+   <div class="cd">
+    <h3 id="ngET">איזה קן יפה!</h3>
+    <div class="nest" id="ngEN"></div>
+    <p id="ngEA"></p>
+    <span class="stg" id="ngES"></span>
+    <p class="nt">הקן נשמר, ובהפסקה הבאה ממשיכים לבנות.</p>
+    <button class="go" id="ngBack">חוזרים לתרגול</button>
+   </div>
+  </div>
+ </div>
+</div>
+</dialog>
 
 <script>
 {
@@ -660,7 +784,8 @@ const mergeIn=x=>{for(const q of x.p){if(gone.has(q.n))continue;const p=S.p.find
  for(const[k,v]of Object.entries(q.t||{}))if(!p.t[k]||(v?.c|0)>(p.t[k].c|0))p.t[k]=v;
  if(q.h){p.h??={};for(const[k,v]of Object.entries(q.h))if(!p.h[k]||(v?.n|0)>(p.h[k].n|0))p.h[k]=v}
  if(q.hs){p.hs??={};for(const[k,v]of Object.entries(q.hs))if(!p.hs[k]||(v?.[1]|0)>(p.hs[k][1]|0))p.hs[k]=v}
- if(q.lc){p.lc??={};for(const[k,v]of Object.entries(q.lc))p.lc[k]=Math.max(p.lc[k]|0,v|0)}}};
+ if(q.lc){p.lc??={};for(const[k,v]of Object.entries(q.lc))p.lc[k]=Math.max(p.lc[k]|0,v|0)}
+ if(q.nest&&(q.nest.n|0)>(p.nest?.n|0))p.nest=q.nest}};
 const save=()=>{try{const raw=localStorage.getItem(KEY);if(raw&&raw!==lastRaw){const x=norm(JSON.parse(raw));if(x)mergeIn(x)}lastRaw=JSON.stringify(S);localStorage.setItem(KEY,lastRaw)}catch{}};
 const P=()=>S.p[S.i],tk=(g,d)=>`${P().s?'e':''}${g}-${d}`,trk=()=>P().t[tk(P().g,P().d)]??={c:0,s:{}},sum=(p,s)=>Object.entries(p.t).reduce((a,[k,x])=>a+(s==null||(k[0]=='e')==!!s?x.c:0),0),LS=(g,d)=>(P().s?TE:TR)[g][d];
 
@@ -867,7 +992,7 @@ const solve=()=>{const e=$('#sol'),n=cur.s.length,end=shown>=n;$('#side').hidden
  if(end){typed=cur.a.map(String);slotsIn('good')}label(e);live(words(e.querySelector('li:last-child')));if(S.a.read)sayNow();$('#step').focus({preventScroll:true})};
 const reveal=()=>{if(done)return;if(!tries++)tally(false);peek();save();done=true;used=[];typed=typed.map(()=>'');slotsIn();say('');shown=1;solve();$('#sol').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
 const play=only=>{pin=only??null;pinN=10;const t=trk();delete t.fin;save();if(t.c&&t.c%100==0)delete shownPos[`${S.i}-${tk(P().g,P().d)}`];view='play';run=0;recent=[];$('#run').textContent='';$('#home').hidden=true;$('#play').hidden=false;scrollTo(0,0);strip();next()};
-const levelUp=()=>{const t=trk(),fin=t.c%100==0,all=t.c==100&&wonAll(P().g),s=(t.c%100/10|0)+1;beep(523,659,784,1047,1319);$('#up').innerHTML=`${fin?`<svg viewBox="-46 -44 92 78" style="width:190px">${chest(0,0,1,true)}</svg>`:`<div class="bird">${birdSVG(-1)}</div>`}<h2 id="uph">${all?`סיימתם את כיתה ${GR[P().g]}׳ ב${SUB[P().s]}!`:fin?'מצאתם את האוצר!':`עליתם לשלב ${s}!`}</h2><p>${all?'כל שלושת האוצרות אצלכם, ומחכה לכם תעודת סיום.':fin?`100 מטבעות ב${WORLD[P().d]}, ומחכה לכם תעודה. ${P().d<2?`אפשר לנסות עכשיו גם את הרמה ה${DFA[P().d+1]}.`:'זאת הרמה הגבוהה ביותר בכיתה.'}`:`אספתם 10 מטבעות, והדוכיפת ממשיכה במפה.`}</p>${fin?`<button class="go" id="tocert" data-cert="${P().g}" ${all?'':`data-lv="${P().d}"`}>לתעודה שלי</button><div class="row"><button class="dark" id="tomap">לראות במפה</button></div>`:'<button class="go" id="tomap">לראות במפה</button>'}${fin?'':'<div class="row"><button class="dark" id="more">ממשיכים לפתור</button></div>'}`;$('#up').showModal();confetti($('#up'))};
+const levelUp=()=>{const t=trk(),fin=t.c%100==0,all=t.c==100&&wonAll(P().g),s=(t.c%100/10|0)+1;beep(523,659,784,1047,1319);$('#up').innerHTML=`${fin?`<svg viewBox="-46 -44 92 78" style="width:190px">${chest(0,0,1,true)}</svg>`:`<div class="bird">${birdSVG(-1)}</div>`}<h2 id="uph">${all?`סיימתם את כיתה ${GR[P().g]}׳ ב${SUB[P().s]}!`:fin?'מצאתם את האוצר!':`עליתם לשלב ${s}!`}</h2><p>${all?'כל שלושת האוצרות אצלכם, ומחכה לכם תעודת סיום.':fin?`100 מטבעות ב${WORLD[P().d]}, ומחכה לכם תעודה. ${P().d<2?`אפשר לנסות עכשיו גם את הרמה ה${DFA[P().d+1]}.`:'זאת הרמה הגבוהה ביותר בכיתה.'}`:`אספתם 10 מטבעות, והדוכיפת ממשיכה במפה.`}</p>${fin?`<button class="go" id="tocert" data-cert="${P().g}" ${all?'':`data-lv="${P().d}"`}>לתעודה שלי</button><div class="row"><button class="dark" id="tomap">לראות במפה</button></div>`:'<button class="go" id="tomap">לראות במפה</button>'}${fin?'':'<div class="row"><button class="dark" id="more">ממשיכים לפתור</button></div>'}${brkB()}`;$('#up').showModal();confetti($('#up'))};
 let delAsk=-1,delAt=0;
 const players=(ask=-1)=>{delAsk=ask;delAt=Date.now();const e=$('#players');e.innerHTML=`<h2 id="plh">מי משחק?</h2>${S.p.map((p,i)=>i==ask?`<div class="ask" role="alert"><p>למחוק את <b>${esc(p.n)}</b>? כל המטבעות וההתקדמות יימחקו, ואי אפשר לבטל את זה.</p><div class="row"><button class="del2" data-xy="${i}">כן, למחוק</button><button class="dark" data-xn="1">ביטול</button></div></div>`:`<div class="row"><button class="pl" data-p="${i}" aria-pressed="${i==S.i}"><span>${esc(p.n)}</span><span>${nn(sum(p),'מטבע אחד','מטבעות')}</span></button>${S.p.length>1?`<button class="del" data-x="${i}" aria-label="מחיקת ${esc(p.n)}">מחיקה</button>`:''}</div>`).join('')}<form class="row"><input id="pname" maxlength="14" placeholder="שם של שחקן חדש" aria-label="שם של שחקן חדש" autocomplete="off"><button class="dark">הוספה</button></form><div class="row"><button class="how" id="ren">שינוי השם הנוכחי לשם שנכתב</button></div><p class="small">ההתקדמות נשמרת בדפדפן במכשיר הזה.</p><button class="go" id="pclose">סגירה</button>`;if(!e.open)e.showModal()};
 
@@ -969,6 +1094,124 @@ addEventListener('resize',()=>{if(view=='play'&&$('#slots')){ground();perch(trk(
 addEventListener('storage',e=>{if(e.key!==KEY||e.newValue==null||e.newValue===lastRaw)return;let x=null;try{x=norm(JSON.parse(e.newValue))}catch{}if(!x)return;const me=P()?.n;lastRaw=e.newValue;S=x;if(!S.a||typeof S.a!='object')S.a={};const j=S.p.findIndex(p=>p.n==me);if(j>=0)S.i=j;applyA();
  if(view=='play'&&$('#cnt')){$('#cnt').textContent=sum(P(),P().s);slots()}else if(view!='play'&&!document.querySelector('dialog[open]'))home();if($('#players').open)players(delAsk<S.p.length?delAsk:-1)});
 const boot=x=>{applyA();prune();save();guide();greet();if(x?.view=='play'&&x.cur&&x.p==S.i){({cur,typed,act,tries,shown,done}=x);used=x.used||[];if(done&&!shown){play();return}view='play';$('#home').hidden=true;$('#play').hidden=false;strip();paint()}else home()};
+// הפסקה: בונים קן (נפתחת כהצעה אחרי כל 10 תרגילים)
+{
+const NT=['twig','leaf','feather','moss','straw','flower','gold'],NG=6;
+const NAME=['זרד','עלה','נוצה','אזוב','קש','פרח','נוצת זהב'];
+const SAY=['תפסתי!','יש!','עוד אחד!','מעולה!','איזה יופי!','לקן!'];
+const DUR=60,dlg=$('#nestg'),scene=$('#ngScene'),birdEl=$('#ngBird'),nestEl=$('#ngNest'),carryEl=$('#ngCarry');
+const NB=()=>{const p=P();p.nest??={i:[],n:0,b:0};if(!Array.isArray(p.nest.i))p.nest.i=[];return p.nest};
+const stage=n=>n<10?'קן קטנטן':n<25?'קן נעים':n<45?'קן חם ורך':'קן מפואר';
+const eggs=n=>n>=45?2:n>=20?1:0;
+const nestSVG=(items,total)=>{
+ const sc=1+Math.min(total,60)/60*.22;
+ const it=items.slice(-70).map(([t,x,y,r])=>`<use href="#ns-${NT[t]||'twig'}" x="-15" y="-15" width="30" height="30" transform="translate(${x|0} ${y|0}) rotate(${r|0})"/>`).join('');
+ const eg=[[104,74],[132,76]].slice(0,eggs(total)).map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="13" ry="16" fill="#eaf6ff" stroke="#b7d3e6" stroke-width="2"/><circle cx="-4" cy="-5" r="1.8" fill="#9bbbd0"/><circle cx="5" cy="2" r="1.5" fill="#9bbbd0"/><circle cx="-2" cy="7" r="1.3" fill="#9bbbd0"/></g>`).join('');
+ const weave=Array.from({length:14},(_,i)=>`<path d="M${36+i*12.5} ${92+Math.sin(i)*3}q8 16 22 30" stroke="#6b4426" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>`).join('');
+ return`<svg viewBox="0 0 240 150" aria-hidden="true"><g transform="translate(120 100) scale(${sc.toFixed(3)}) translate(-120 -100)"><ellipse cx="120" cy="84" rx="96" ry="26" fill="#5a3a22"/><ellipse cx="120" cy="86" rx="82" ry="18" fill="#3e2716"/>${it}${eg}<path d="M22 86Q28 132 120 136 212 132 218 86 200 108 120 110 40 108 22 86z" fill="#9a6a3e"/>${weave}<path d="M22 86Q40 110 120 112 200 110 218 86" stroke="#c48a52" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 100Q70 122 120 122T210 100" stroke="#7a4b2a" stroke-width="3" fill="none" opacity=".6"/></g></svg>`};
+window.brkB=()=>`<button class="brk" id="tobrk"><svg viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="84" rx="96" ry="26" fill="#5a3a22"/><path d="M22 86Q28 132 120 136 212 132 218 86 200 108 120 110 40 108 22 86z" fill="#9a6a3e"/><path d="M22 86Q40 110 120 112 200 110 218 86" stroke="#c48a52" stroke-width="8" fill="none" stroke-linecap="round"/></svg>הפסקה קטנה: בונים קן</button>`;
+const drawNest=()=>{const b=NB();nestEl.innerHTML=nestSVG(b.i,b.n);$('#ngCount').textContent='בקן: '+b.n};
+// צלילים: לפי הגדרת הצליל של האתר
+let nac=null;
+const SPK=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#22140f"/>${on?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#22140f" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="m16 9 5 6m0-6-5 6" stroke="#22140f" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
+const drawSnd=()=>{const b=$('#ngSnd');b.innerHTML=SPK(!S.mute);b.setAttribute('aria-pressed',!S.mute);b.setAttribute('aria-label',S.mute?'צלילים כבויים':'צלילים פועלים')};
+const wake=()=>{if(S.mute)return;try{nac??=new(window.AudioContext||webkitAudioContext)();if(nac.state=='suspended')nac.resume()}catch{nac=null}};
+const tone=(f,d,{type='sine',vol=.12,to=null,at=0}={})=>{if(S.mute||!nac)return;try{const t=nac.currentTime+at,o=nac.createOscillator(),g=nac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(nac.destination);o.start(t);o.stop(t+d+.02)}catch{}};
+const sfx={tap:()=>tone(520,.12,{to:880,vol:.1}),grab:()=>tone(700,.08,{type:'triangle',vol:.1}),drop:()=>{tone(880,.1,{vol:.1});tone(1175,.14,{vol:.1,at:.09})},gold:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.16,{type:'triangle',vol:.09,at:i*.07})),
+ gust:()=>{if(S.mute||!nac)return;try{const n=Math.floor(nac.sampleRate*.7),buf=nac.createBuffer(1,n,nac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=nac.createBufferSource(),f=nac.createBiquadFilter(),g=nac.createGain();f.type='bandpass';f.frequency.value=700;g.gain.value=.25;s.buffer=buf;s.connect(f).connect(g).connect(nac.destination);s.start()}catch{}},
+ end:()=>[660,784,988].forEach((f,i)=>tone(f,.22,{vol:.1,at:i*.13}))};
+$('#ngSnd').addEventListener('click',()=>{S.mute=!S.mute;save();mute();drawSnd();wake();tone(660,.12)});
+// מידות
+let W=0,H=0,IS=68,BW=96;
+const measure=()=>{const r=scene.getBoundingClientRect();W=r.width;H=r.height;IS=Math.round(Math.max(58,Math.min(76,W*.17)));BW=Math.round(Math.max(78,Math.min(110,W*.25)));scene.style.setProperty('--is',IS+'px');scene.style.setProperty('--bw',BW+'px')};
+const nestPt=()=>{const n=nestEl.getBoundingClientRect(),s=scene.getBoundingClientRect();return{x:n.left-s.left+n.width/2,y:n.top-s.top+n.height*.42,w:n.width,top:n.top-s.top}};
+const home2=()=>{const n=nestPt();return{x:n.x-n.w*.42-BW*.5,y:n.top-BW*.62}};
+const bird={x:0,y:0,mode:'idle',target:null,face:1,carry:null};
+const placeBird=()=>{birdEl.style.transform=`translate(${bird.x}px,${bird.y}px) scaleX(${bird.face})`};
+const toHome=()=>{const h=home2();bird.x=h.x;bird.y=h.y;bird.face=1;placeBird()};
+birdEl.querySelector('.b').innerHTML=birdSVG(1);$('#ngSB').innerHTML=birdSVG(1);
+addEventListener('resize',()=>{if(!dlg.open)return;measure();if(bird.mode=='idle')toHome()});
+// מצב המשחק
+let running=false,tEnd=0,last=0,pauseAt=0,added=0,caught=0,golds=0,items=[],queue=[],spawnIn=0,gustUntil=0,nextGust=0,goldPlan=[],sayT,tenSaid=false,after=null;
+const say=(t,g)=>{const b=$('#ngBub');b.textContent=t;b.classList.toggle('gold',!!g);b.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>b.classList.remove('on'),1100)};
+const sparks=(x,y,n=8,col)=>{if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('i');s.className='sp';const a=i/n*6.283,r=30+Math.random()*24;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;${col?'background:'+col:''}`;scene.appendChild(s);setTimeout(()=>s.remove(),650)}};
+const plus=(x,y,t)=>{if(calm)return;const p=document.createElement('div');p.className='pl1';p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';scene.appendChild(p);setTimeout(()=>p.remove(),850)};
+const draw=o=>{o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.rot}deg)`};
+const spawn=gold=>{
+ const t=gold?NG:Math.floor(Math.random()*NG),dir=Math.random()<.78?1:-1;
+ const el=document.createElement('button');el.className='it'+(gold?' gold':'');el.setAttribute('aria-label',NAME[t]+', לתפוס');
+ el.innerHTML=`<svg viewBox="0 0 60 60"><use href="#ns-${NT[t]}"/></svg>`;
+ const o={el,t,gold,dir,x:dir>0?-IS:W,y0:H*(.05+Math.random()*.42),ph:Math.random()*6.28,amp:10+Math.random()*16,spin:(Math.random()-.5)*120,rot:Math.random()*360,vmul:gold?1.55:(.85+Math.random()*.35),state:'free'};
+ o.y=o.y0;scene.appendChild(el);items.push(o);
+ el.addEventListener('pointerdown',e=>{e.preventDefault();pick(o)});
+ el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(o)}});
+ draw(o);return o};
+const pick=o=>{if(!running||o.state!='free')return;wake();o.state='picked';o.el.classList.add('picked');queue.push(o);sfx.tap();sparks(o.x+IS/2,o.y+IS/2,6,'#fff');$('#ngHint').style.opacity=0};
+const nextT=()=>{while(queue.length&&queue[0].state!='picked')queue.shift();return queue.shift()||null};
+const deliver=o=>{
+ const b=NB(),n=nestPt(),val=o.gold?3:1;
+ for(let i=0;i<val;i++)b.i.push([o.t,46+Math.random()*148|0,66+Math.random()*24|0,Math.random()*360|0]);
+ while(b.i.length>70)b.i.shift();
+ const eb=eggs(b.n);b.n+=val;added+=val;caught++;if(o.gold)golds++;save();drawNest();
+ again(nestEl,'bump');setTimeout(()=>nestEl.classList.remove('bump'),250);again($('#ngCount'),'bump');setTimeout(()=>$('#ngCount').classList.remove('bump'),200);
+ sparks(n.x,n.y,o.gold?14:8,o.gold?'#ffc928':null);plus(n.x,n.y-10,'+'+val);
+ if(eggs(b.n)>eb)say('הופיעה ביצה בקן!',1);else if(o.gold)say('נוצת זהב! שווה פי 3',1);else if(Math.random()<.5)say(pick2(SAY));
+ o.gold?sfx.gold():sfx.drop();again(birdEl,'happy');setTimeout(()=>birdEl.classList.remove('happy'),500)};
+const pick2=a=>a[Math.random()*a.length|0];
+const step=now=>{
+ if(!running)return;if(pauseAt){requestAnimationFrame(step);return}
+ const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+ const left=Math.max(0,tEnd-now),prog=1-left/(DUR*1000),s=Math.ceil(left/1000);
+ $('#ngSecs').textContent=s;$('#ngRing').style.strokeDashoffset=(144.5*prog).toFixed(1);$('#ngRing').style.stroke=s<=10?'#f08a4b':'#3f9148';$('#ngTimer').classList.toggle('low',s<=10&&s>0&&!calm);
+ if(s<=10&&!tenSaid){tenSaid=true;say('עוד 10 שניות!')}
+ const tn=DUR-left/1000;
+ if(tn>=nextGust){gustUntil=tn+2.2;nextGust=tn+11+Math.random()*4;sfx.gust();say('רוח!');if(!calm){$('#ngWind').classList.add('on');scene.classList.add('gust');nestEl.classList.add('sway');setTimeout(()=>{scene.classList.remove('gust');nestEl.classList.remove('sway')},1000)}}
+ const gust=tn<gustUntil;if(!gust)$('#ngWind').classList.remove('on');
+ const speed=(1+prog*.7)*(calm?.6:1);spawnIn-=dt;
+ if(goldPlan.length&&tn>=goldPlan[0]){goldPlan.shift();spawn(true)}
+ if(spawnIn<=0&&items.filter(o=>o.state=='free').length<7){spawn(false);spawnIn=(1.15-prog*.5)*(.8+Math.random()*.4)/(calm?.7:1)}
+ const base=W/6.5,gm=gust?(calm?1.4:2.1):1;
+ for(const o of items){
+  if(o.state=='free'){o.x+=o.dir*base*speed*o.vmul*gm*dt;o.ph+=dt*(2.2+speed);o.y=o.y0+Math.sin(o.ph)*o.amp*(calm?.5:1);o.rot+=o.spin*dt*(gust?3:1)*(calm?.4:1);draw(o);if(o.x>W+IS||o.x<-IS*1.5){o.state='gone';o.el.remove()}}
+  else if(o.state=='picked'){o.ph+=dt*6;o.y=o.y0+Math.sin(o.ph)*3;draw(o)}}
+ items=items.filter(o=>o.state=='free'||o.state=='picked');
+ const SP=Math.max(650,W*1.9);
+ const fly=(tx,ty,sp)=>{const dx=tx-bird.x,dy=ty-bird.y,d=Math.hypot(dx,dy),v=sp*dt;if(Math.abs(dx)>4)bird.face=dx>0?1:-1;if(d<=v){bird.x=tx;bird.y=ty;return true}bird.x+=dx/d*v;bird.y+=dy/d*v;return false};
+ if((bird.mode=='idle'||bird.mode=='back')&&!bird.carry){const t=nextT();if(t){bird.target=t;bird.mode='out'}}
+ if(bird.mode=='out'){const o=bird.target;if(!o||o.state!='picked')bird.mode='back';else if(fly(o.x+IS/2-BW*.5,o.y+IS/2-BW*.42,SP)){o.state='done';o.el.remove();bird.carry=o;carryEl.innerHTML=`<svg viewBox="0 0 60 60"><use href="#ns-${NT[o.t]}"/></svg>`;sfx.grab();bird.mode='back'}}
+ if(bird.mode=='back'){const n=nestPt(),h=home2(),tx=bird.carry?n.x-BW/2:h.x,ty=bird.carry?n.y-BW*.75:h.y;
+  if(fly(tx,ty,SP*.9)){if(bird.carry){deliver(bird.carry);bird.carry=null;carryEl.innerHTML='';const t=nextT();if(t){bird.target=t;bird.mode='out'}}else{bird.mode='idle';bird.face=1}}}
+ birdEl.classList.toggle('flying',bird.mode!='idle'&&!calm);placeBird();
+ if(left<=0)return finish();
+ requestAnimationFrame(step)};
+const clearItems=()=>{items.forEach(o=>o.el.remove());items=[];queue=[]};
+const start=()=>{
+ wake();measure();clearItems();$('#ngStart').hidden=true;$('#ngEnd').hidden=true;
+ added=caught=golds=0;tenSaid=false;spawnIn=.6;nextGust=12;gustUntil=0;pauseAt=0;goldPlan=[18+Math.random()*4,43+Math.random()*4];
+ bird.mode='idle';bird.carry=null;carryEl.innerHTML='';toHome();
+ running=true;last=performance.now();tEnd=last+DUR*1000;$('#ngHint').style.opacity=1;
+ for(let i=0;i<3;i++){const o=spawn(false);o.dir=1;o.x=W*(.04+i*.3);draw(o)}
+ say('בואו נבנה קן!');requestAnimationFrame(step);
+ setTimeout(()=>items[0]?.el.focus({preventScroll:true}),50)};
+const finish=()=>{
+ if(!running)return;running=false;if(bird.carry){deliver(bird.carry);bird.carry=null;carryEl.innerHTML=''}
+ const b=NB();b.b=(b.b|0)+1;save();sfx.end();
+ $('#ngSecs').textContent=0;$('#ngRing').style.strokeDashoffset=144.5;$('#ngTimer').classList.remove('low');$('#ngWind').classList.remove('on');birdEl.classList.remove('flying');
+ setTimeout(()=>{if(!dlg.open)return;clearItems();bird.mode='idle';toHome();
+  $('#ngET').textContent=added?'איזה קן יפה!':'הקן מחכה לך';$('#ngEN').innerHTML=nestSVG(b.i,b.n);
+  $('#ngEA').textContent=added?`תפסת ${caught==1?'חלק אחד':caught+' חלקים'}${golds?` (${golds==1?'כולל נוצת זהב':'כולל '+golds+' נוצות זהב'})`:''}, והקן גדל ב־${added}.`:'בפעם הבאה אפשר לתפוס לו משהו.';
+  $('#ngES').textContent=stage(b.n)+' · '+nn(b.n,'חלק אחד','חלקים');$('#ngEnd').hidden=false;$('#ngBack').focus({preventScroll:true})},600)};
+window.nestOpen=cb=>{
+ after=cb;running=false;clearItems();$('#ngStart').hidden=false;$('#ngEnd').hidden=true;$('#ngSecs').textContent=DUR;$('#ngRing').style.strokeDashoffset=0;$('#ngRing').style.stroke='#3f9148';$('#ngHint').style.opacity=1;
+ drawSnd();dlg.showModal();measure();drawNest();bird.mode='idle';toHome();$('#ngGo').focus({preventScroll:true})};
+dlg.addEventListener('cancel',e=>{if(running){e.preventDefault();finish()}});
+dlg.addEventListener('close',()=>{running=false;clearItems();const f=after;after=null;f?.()});
+$('#ngGo').addEventListener('click',start);
+$('#ngSkip').addEventListener('click',()=>dlg.close());
+$('#ngBack').addEventListener('click',()=>dlg.close());
+document.addEventListener('visibilitychange',()=>{if(!running)return;if(document.hidden)pauseAt=performance.now();else if(pauseAt){const d=performance.now()-pauseAt;tEnd+=d;last+=d;pauseAt=0}});
+document.addEventListener('click',e=>{if(!e.target.closest('#tobrk'))return;$('#up').close('x');nestOpen(()=>{if(view=='play'){trk().fin?home():(strip(),next())}})});
+}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,cur,typed,used,act,tries,shown,done,p:S.i}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
